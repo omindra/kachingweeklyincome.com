@@ -307,7 +307,7 @@ function signalClass(signal) {
 // Each stock list's top buys and sells (exported by KachingExportService.exportBest).
 
 const BEST_GROUPS = [
-    ['Trend & long term', ['lt', 'stage', 'value']],
+    ['Trend & long term', ['lt', 'stage', 'value', 'ipo']],
     ['Short term', ['short', 'rocket', 'shorts']],
     ['Contrarian — stretched or beaten down', ['oversold', 'overbought', 'bubble', 'laggard']],
     ['Options', ['optBuy', 'optSell', 'lottery']]
