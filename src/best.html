@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) — Consent Mode default (denied) must be set before
+     the gtag.js script loads; see ./consent.js for the accept/decline banner
+     that updates this once the visitor responds. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Deny by default in the EEA + UK + Switzerland (GDPR / UK-GDPR / revFADP
+  // jurisdictions) — this list must match REGULATED_COUNTRIES in ./consent.js.
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE',
+               'IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+               'IS','LI','NO','GB','CH']
+  });
+  // Everywhere else: no ads, ever — but analytics can run immediately.
+  // consent.js does its own geo-IP check and skips the banner entirely
+  // outside the region list above, since it isn't legally required there.
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'granted'
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-63BKH6P4F0"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-63BKH6P4F0');
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Best by Category — Top Stock &amp; Option Picks | Kaching Weekly Income</title>
+<meta name="description" content="Best by Category: the top buy and sell / avoid picks from every stock list — long term, Stage 2/4, short term, oversold, overbought, bubble, value, high short float and options — read against today&#39;s market."/>
+<meta name="keywords" content="Kaching Weekly Income, Kaching Weekly Options, weekly options income, weekly put selling, options scanner"/>
+<link rel="canonical" href="https://www.kachingweeklyincome.com/best.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Kaching Weekly Income"/>
+<meta property="og:title" content="Best by Category — Top Stock &amp; Option Picks | Kaching Weekly Income"/>
+<meta property="og:description" content="Best by Category: the top buy and sell / avoid picks from every stock list — long term, Stage 2/4, short term, oversold, overbought, bubble, value, high short float and options — read against today&#39;s market."/>
+<meta property="og:url" content="https://www.kachingweeklyincome.com/best.html"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Kaching Weekly Income",
+  "alternateName": ["Kaching Weekly Options", "Kaching Weekly"],
+  "url": "https://www.kachingweeklyincome.com/"
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="site-brand">
+        <div class="mark">💰</div>
+        <div>
+            <div class="name">Kaching Weekly Income</div>
+            <div class="tag">Weekly options income tracker</div>
+        </div>
+    </div>
+    <nav class="site-nav">
+        <a href="./index.html">Home</a>
+        <a href="./kaching.html">💰 Kaching</a>
+        <a href="./best.html" class="active">🏆 Best</a>
+        <a href="./help.html">Help &amp; Glossary</a>
+    </nav>
+</header>
+
+<div class="page-wrap">
+
+    <section class="hero hero-best">
+        <div class="hero-icon" aria-hidden="true">🏆</div>
+        <div class="hero-body">
+            <div class="hero-eyebrow">Best by category</div>
+            <h1 class="hero-title">The top picks from every stock list.</h1>
+            <p class="hero-sub">
+                One page, every list: long-term buys, Stage 2 / Stage 4, short-term screener setups,
+                oversold and overbought names, bubbles, value, high short float, rockets and pullbacks,
+                laggards, and option ideas — the top 3 each side, read against today's market.
+            </p>
+            <div class="hero-chips">
+                <a class="hero-chip info" href="./kaching.html">💰 Looking for weekly put selling? Open the Kaching dashboard</a>
+                <span class="hero-chip warn">⚠️ Research/tracking only — not financial advice, nothing is traded automatically</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Best by category tab ─────────────────────────────────────── -->
+    <div id="pane-best">
+        <div class="pane-toolbar">
+            <div class="meta-line" id="best-meta">Loading…</div>
+        </div>
+        <div id="best-market"></div>
+        <div id="best-results"></div>
+    </div>
+
+    <!-- Hidden until the initial data load settles — otherwise it flashes
+         up near the top of the page while the tabs still just say "Loading…",
+         then jumps down once the real content renders. -->
+    <div class="disclaimer-box" id="disclaimer-box" hidden>
+        <span class="help-icon">⚠️</span>
+        Everything on this site is for informational and educational
+        purposes only. It is not financial advice, and nothing here is a
+        recommendation to buy or sell any security. Options trading
+        carries real risk, including the risk of loss. Always do your
+        own research and consider speaking with a licensed financial
+        professional before trading.
+    </div>
+
+</div>
+
+<footer class="site-footer">
+    Kaching Weekly Income · Informational and educational purposes only — not financial advice.<br/>
+    <a href="./kaching.html">Kaching</a> · <a href="./best.html">Best by Category</a> · <a href="./help.html">Help &amp; Glossary</a>
+</footer>
+
+<script src="./app.js"></script>
+<script src="./consent.js"></script>
+</body>
+</html>

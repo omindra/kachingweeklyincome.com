@@ -676,3 +676,39 @@ a { color: var(--brand); }
 @media (max-width: 560px) {
     .bb-sides { grid-template-columns: 1fr; }
 }
+
+/* ── Home page: two cards (Kaching dashboard, Best by Category) ── */
+.home-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 8px 0 22px; }
+.home-card {
+    --rd-rgb: 16,185,129; --rd-c: #10b981; --rd-c2: rgba(34,211,238,.6);
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 22px 22px 20px; border-radius: var(--r2);
+    color: var(--white); text-decoration: none;
+    background:
+        linear-gradient(90deg, var(--rd-c), var(--rd-c2) 55%, transparent) top / 100% 3px no-repeat,
+        radial-gradient(90% 140% at 0% 0%, rgba(var(--rd-rgb),.14), transparent 55%),
+        var(--bg2);
+    border: 1px solid rgba(var(--rd-rgb),.3);
+    box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 10px 28px rgba(0,0,0,.28);
+    transition: border-color .15s, transform .15s;
+}
+.home-card.best { --rd-rgb: 167,139,250; --rd-c: #a78bfa; --rd-c2: rgba(244,114,182,.55); }
+.home-card:hover { border-color: rgba(var(--rd-rgb),.6); transform: translateY(-2px); }
+.home-card:focus-visible { outline: 2px solid var(--rd-c); outline-offset: 2px; }
+.home-card-icon {
+    width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 24px;
+    background: rgba(var(--rd-rgb),.14); border: 1px solid rgba(var(--rd-rgb),.35);
+}
+.home-card h2 { margin: 4px 0 0; font-size: 20px; color: var(--white); }
+.home-card-lead { margin: 0; font-weight: 700; color: var(--rd-c); font-size: 14px; }
+.home-card p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--muted2); }
+.home-card ul { margin: 2px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: var(--muted2); }
+.home-card ul b { color: var(--white); font-weight: 600; }
+.home-card-go {
+    margin-top: auto; padding-top: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    color: var(--rd-c);
+}
+.home-card:hover .home-card-go { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .home-card { transition: none; } .home-card:hover { transform: none; } }
+@media (max-width: 760px) { .home-cards { grid-template-columns: 1fr; } }
+.hero-best::after { content: none; }

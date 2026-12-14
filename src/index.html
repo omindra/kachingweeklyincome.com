@@ -35,14 +35,14 @@
 </script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Kaching Weekly Income — Kaching Weekly Options Dashboard</title>
-<meta name="description" content="Kaching Weekly Income is a Kaching Weekly Options strategy dashboard: which stocks look like good weekly options income candidates right now, and the current active trade plans."/>
+<title>Kaching Weekly Income — Kaching Weekly Options &amp; Best Stock Picks</title>
+<meta name="description" content="Kaching Weekly Income: a weekly options income dashboard (sell a put every week, keep a safety net) and the best stock and option picks by category."/>
 <meta name="keywords" content="Kaching Weekly Income, Kaching Weekly Options, weekly options income, weekly put selling, options scanner"/>
 <link rel="canonical" href="https://www.kachingweeklyincome.com/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Kaching Weekly Income"/>
-<meta property="og:title" content="Kaching Weekly Income — Kaching Weekly Options Dashboard"/>
-<meta property="og:description" content="Kaching Weekly Options strategy dashboard: weekly options income candidates and active trade plans."/>
+<meta property="og:title" content="Kaching Weekly Income — Kaching Weekly Options &amp; Best Stock Picks"/>
+<meta property="og:description" content="Kaching Weekly Income: a weekly options income dashboard (sell a put every week, keep a safety net) and the best stock and option picks by category."/>
 <meta property="og:url" content="https://www.kachingweeklyincome.com/"/>
 <script type="application/ld+json">
 {
@@ -67,7 +67,9 @@
         </div>
     </div>
     <nav class="site-nav">
-        <a href="./index.html" class="active">Dashboard</a>
+        <a href="./index.html" class="active">Home</a>
+        <a href="./kaching.html">💰 Kaching</a>
+        <a href="./best.html">🏆 Best</a>
         <a href="./help.html">Help &amp; Glossary</a>
     </nav>
 </header>
@@ -77,83 +79,59 @@
     <section class="hero">
         <div class="hero-icon" aria-hidden="true">💰</div>
         <div class="hero-body">
-            <div class="hero-eyebrow">Weekly options income</div>
-            <h1 class="hero-title">Sell a put every week. Keep a safety net.</h1>
+            <div class="hero-eyebrow">Weekly options income · stock picks</div>
+            <h1 class="hero-title">Weekly income and today's best picks.</h1>
             <p class="hero-sub">
-                This page tracks candidates for a simple options income idea: sell a
-                put option every week and collect the payment, while a separate,
-                longer-lasting put option protects against a big drop.
+                Kaching Weekly Income tracks two things, refreshed several times each trading day:
+                a weekly put-selling income strategy, and the top picks from a set of stock and
+                option lists. Everything is read-only research — nothing is traded for you.
             </p>
             <div class="hero-chips">
-                <a class="hero-chip info" href="./help.html">📘 New to this? Read the Help &amp; Glossary first</a>
-                <span class="hero-chip warn">⚠️ Research/tracking only — not financial advice, nothing is traded automatically</span>
+                <a class="hero-chip info" href="./help.html">📘 New to options? Read the Help &amp; Glossary first</a>
+                <span class="hero-chip warn">⚠️ Research/tracking only — not financial advice</span>
             </div>
         </div>
     </section>
 
-    <div class="tabs">
-        <button class="tab-btn active" data-tab="plans">📊 Options</button>
-        <button class="tab-btn" data-tab="scanner">🔎 Scanner</button>
-        <button class="tab-btn" data-tab="tickers">📡 Tickers</button>
-        <button class="tab-btn" data-tab="best">🏆 Best</button>
-    </div>
-
-    <!-- ── Options tab ──────────────────────────────────────────────── -->
-    <div class="tab-pane active" id="pane-plans">
-        <div class="pane-toolbar">
-            <div class="meta-line" id="plans-meta">Loading…</div>
-            <label class="filter-box">
-                <span class="filter-icon" aria-hidden="true">🔍</span>
-                <input type="search" id="plans-ticker-filter" class="ticker-filter" placeholder="Filter by ticker (e.g. BBY)" autocomplete="off" aria-label="Filter by ticker"/>
-            </label>
-        </div>
-
-        <div id="plans-title" style="font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:8px"></div>
-        <div id="plans-results"></div>
-    </div>
-
-    <!-- ── Scanner tab ─────────────────────────────────────────────── -->
-    <div class="tab-pane" id="pane-scanner">
-        <div class="pane-toolbar">
-            <div class="meta-line" id="scanner-meta">Loading…</div>
-            <label class="filter-box">
-                <span class="filter-icon" aria-hidden="true">🔍</span>
-                <input type="search" id="scanner-ticker-filter" class="ticker-filter" placeholder="Filter by ticker (e.g. BBY)" autocomplete="off" aria-label="Filter by ticker"/>
-            </label>
-        </div>
-        <div id="earnings-banner" style="display:none"></div>
-        <div id="scanner-results"></div>
-    </div>
-
-    <!-- ── Tickers tab (Kaching Universe) ─────────────────────────────── -->
-    <div class="tab-pane" id="pane-tickers">
-        <div class="pane-toolbar">
-            <div class="meta-line" id="tickers-meta">Loading…</div>
-            <label class="filter-box">
-                <span class="filter-icon" aria-hidden="true">🔍</span>
-                <input type="search" id="tickers-ticker-filter" class="ticker-filter" placeholder="Filter by ticker (e.g. BBY)" autocomplete="off" aria-label="Filter by ticker"/>
-            </label>
-        </div>
-
-        <div id="universe-title" class="page-desc" style="margin-bottom:8px;font-weight:600"></div>
-        <div class="universe-grid" id="universe-badges"></div>
-    </div>
-
-    <!-- ── Best by category tab ─────────────────────────────────────── -->
-    <div class="tab-pane" id="pane-best">
-        <div class="pane-toolbar">
-            <div class="meta-line" id="best-meta">Loading…</div>
-        </div>
-        <p class="bb-intro">The top picks from each stock list, read against today's market:
-            🟢 buy / call ideas on the left, 🔴 sell / put / avoid on the right — top 3 each side, as each list ranks them.</p>
-        <div id="best-market"></div>
-        <div id="best-results"></div>
+    <div class="home-cards">
+        <a class="home-card kaching" href="./kaching.html">
+            <div class="home-card-icon" aria-hidden="true">💰</div>
+            <h2>Kaching Weekly Income</h2>
+            <p class="home-card-lead">Sell a put every week. Keep a safety net.</p>
+            <p>
+                Buy one longer-dated put as insurance, then sell a short-dated put against it each
+                week and collect the payment. The dashboard shows which stocks and sector ETFs suit
+                that right now, and when to sell.
+            </p>
+            <ul>
+                <li><b>📊 Options</b> — current trade plans: both legs, strikes, expiries, cost, max profit / loss</li>
+                <li><b>🔎 Scanner</b> — every candidate scored, with its signal and Put timing (is now a good time to sell puts?)</li>
+                <li><b>📡 Tickers</b> — the full ticker universe at a glance</li>
+            </ul>
+            <span class="home-card-go">Open the Kaching dashboard →</span>
+        </a>
+        <a class="home-card best" href="./best.html">
+            <div class="home-card-icon" aria-hidden="true">🏆</div>
+            <h2>Best by Category</h2>
+            <p class="home-card-lead">The top picks from every list, on one page.</p>
+            <p>
+                The top 3 buy and sell / avoid ideas from each stock list — long term, Stage 2 / Stage 4,
+                short term, oversold growth, overbought, bubble, value, high short float, rockets and
+                pullbacks, laggards, and option ideas.
+            </p>
+            <ul>
+                <li><b>Read against the market</b> — small caps, the S&amp;P 500 and VIX, with a warning when buys are counter-trend</li>
+                <li><b>Why each pick</b> — price and the reason it made the list</li>
+                <li><b>Updated</b> — around the open, midday and after the close on trading days</li>
+            </ul>
+            <span class="home-card-go">See the best picks →</span>
+        </a>
     </div>
 
     <!-- Hidden until the initial data load settles — otherwise it flashes
          up near the top of the page while the tabs still just say "Loading…",
          then jumps down once the real content renders. -->
-    <div class="disclaimer-box" id="disclaimer-box" hidden>
+    <div class="disclaimer-box" id="disclaimer-box">
         <span class="help-icon">⚠️</span>
         Everything on this site is for informational and educational
         purposes only. It is not financial advice, and nothing here is a
@@ -167,10 +145,9 @@
 
 <footer class="site-footer">
     Kaching Weekly Income · Informational and educational purposes only — not financial advice.<br/>
-    <a href="./help.html">Help &amp; Glossary</a>
+    <a href="./kaching.html">Kaching</a> · <a href="./best.html">Best by Category</a> · <a href="./help.html">Help &amp; Glossary</a>
 </footer>
 
-<script src="./app.js"></script>
 <script src="./consent.js"></script>
 </body>
 </html>

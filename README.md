@@ -9,10 +9,12 @@ the real KaChing dashboard's Active Diagonal Plans/universe badges,
 
 ```
 src/
-├── index.html   — dashboard (Scanner + Active Plans tabs)
+├── index.html   — home: what the site is + two cards linking the pages below
+├── kaching.html — Kaching dashboard (📊 Options / 🔎 Scanner / 📡 Tickers tabs)
+├── best.html    — 🏆 Best by Category (data/best-by-category.json)
 ├── help.html    — Help & Glossary page
-├── app.js       — fetch + render logic (no backend calls other than the
-│                  two JSON files below; no login, no writes)
+├── app.js       — fetch + render logic shared by kaching.html and best.html
+│                  (each loads only its own JSON; no login, no writes)
 ├── style.css    — all styling, self-contained (no external deps)
 ├── content/
 │   └── help-draft.md  — source copy for help.html (plain-language,

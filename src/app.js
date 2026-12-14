@@ -25,16 +25,25 @@ const DATA = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    initTabs();
+    // Shared by kaching.html (Options / Scanner / Tickers tabs) and best.html (🏆 Best by category) —
+    // each page loads only the data it shows.
+    const isKaching = !!document.getElementById('pane-plans');
+    const isBest = !!document.getElementById('best-results');
 
     // Reveal the disclaimer only once the initial load has settled (success
     // or failure either way) — showing it immediately looks bad, since it'd
     // sit right under a bare "Loading…" line and then jump down once the
     // real content renders in.
-    Promise.allSettled([loadScanner(), loadPlans(), loadBest()]).then(() => {
+    const loads = [];
+    if (isKaching) loads.push(loadScanner(), loadPlans());
+    if (isBest) loads.push(loadBest());
+    Promise.allSettled(loads).then(() => {
         const disclaimer = document.getElementById('disclaimer-box');
         if (disclaimer) disclaimer.hidden = false;
     });
+    if (!isKaching) return;
+
+    initTabs();
 
     // Scanner "Options →" links jump to the Options tab filtered to that ticker.
     document.getElementById('scanner-results').addEventListener('click', (e) => {
