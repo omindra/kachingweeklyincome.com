@@ -147,7 +147,9 @@ function renderScannerTable(candidates, query) {
     const sorted = candidates.slice().sort((a, b) => b.totalScore - a.totalScore);
     wrap.innerHTML =
         '<div class="ke-table-wrap"><table class="ke-table"><thead><tr>' +
-        '<th>Ticker</th><th>Score</th><th>Signal</th><th>Price</th>' +
+        '<th>Ticker</th><th>Score</th><th>Signal</th>' +
+        '<th title="Put timing — is now a good time to sell puts on this stock? Hover a cell for why.">Put timing</th>' +
+        '<th>Price</th>' +
         '<th>Laggard</th><th>RSI</th><th>MACD</th><th>Trend</th>' +
         '<th>RS vs SPY</th><th>IV Rank</th><th>Liquidity</th>' +
         '<th title="Days to next earnings — sector ETFs have none">Earnings</th>' +
@@ -179,9 +181,10 @@ function scannerRowHtml(c) {
         : (badge.cls === 'falling-knife' || badge.cls === 'too-extended-warn' ? 'short' : '');
     return '<tr' + (rowCls ? ' class="' + rowCls + '"' : '') + '>' +
         '<td class="ticker">' + escapeHtml(c.ticker) + '</td>' +
-        '<td><span class="ke-score ' + scoreCls + '">' + c.totalScore.toFixed(0) + '</span></td>' +
+        '<td><span class="ke-score ' + scoreCls + '"' + scoreTitle(c) + '>' + c.totalScore.toFixed(0) + '</span></td>' +
         '<td><span class="ke-signal ' + badge.cls + '" title="' + badge.title + '">' +
             escapeHtml(c.signal || '—') + '</span></td>' +
+        '<td>' + putTimingPill(c.putTiming, c.putTimingWhy) + '</td>' +
         '<td>' + fmtPrice(c.price) + '</td>' +
         '<td>' + laggardCell(c) + '</td>' +
         '<td>' + rsiCell(c) + '</td>' +
@@ -194,6 +197,37 @@ function scannerRowHtml(c) {
         '<td><a href="#" class="ke-plans-link" data-ticker="' + escapeHtml(c.ticker) +
             '" title="Show active options plays for ' + escapeHtml(c.ticker) + '">Options →</a></td>' +
         '</tr>';
+}
+
+/** Score tooltip — the Put timing points already counted in the total. */
+function scoreTitle(c) {
+    if (c.putTimingAdjust == null) return '';
+    const a = c.putTimingAdjust;
+    return ' title="Includes Put timing ' + (a > 0 ? '+' : '') + a.toFixed(0) +
+        ' (🟢 Ready +15 · ⚪ Mid-range 0 · 🔵 Extended −10 · 🟠 Falling −15 · 🔴 Broken −25)"';
+}
+
+// ── Put timing ─────────────────────────────────────────────────────────
+// Is now a good time to SELL puts on this stock? From how far it sits off its
+// 1-year high, its 20/50/200-day averages, RSI and the past week:
+//   🟢 Ready — pulled back, sell puts      ⚪ Mid-range — no edge either way
+//   🔵 Extended — near the high: buy the long (insurance) put, wait to sell
+//   🟠 Falling — still dropping, wait      🔴 Broken — below its averages, wait for a base
+
+const PUT_TIMING_TONE = { '🟢': 'ready', '🔵': 'extended', '⚪': 'mid', '🟠': 'falling', '🔴': 'broken' };
+
+/** "🟢 Ready — sell puts" → a coloured "🟢 Ready" pill; full label + why on hover. */
+function putTimingPill(label, why, extraCls) {
+    if (!label) return '<span class="dim">—</span>';
+    const tone = PUT_TIMING_TONE[Array.from(label)[0]] || 'mid';
+    const tip = label + (why ? ' — ' + why : '');
+    return '<span class="pt-pill ' + tone + (extraCls ? ' ' + extraCls : '') + '" title="' + escapeHtml(tip) + '">' +
+        escapeHtml(label.split(' — ')[0]) + '</span>';
+}
+
+/** Put timing for a ticker from plans.json (null when the export predates it or there's no data). */
+function putTimingFor(ticker) {
+    return (putTimingByTicker && putTimingByTicker[ticker]) || null;
 }
 
 function laggardCell(c) {
@@ -279,6 +313,7 @@ async function loadPlans() {
         allBadges = data.universeBadges || [];
         universeCountTotal = data.universeCount;
         allPlans = data.diagonalPlans || [];
+        putTimingByTicker = data.putTiming || {};
         applyTickersFilter();
         renderPlansTable(allPlans);
         const asOf = body.exportedAt
@@ -307,6 +342,7 @@ function showPlansForTicker(ticker) {
 }
 
 let allBadges = [];
+let putTimingByTicker = {};
 let universeCountTotal = null;
 let tickersQuery = '';
 
@@ -377,6 +413,11 @@ function badgeHtml(b) {
     } else {
         row2 = '<div class="uni-row2" style="margin-top:3px"><span class="uni-no-screener">no screener data yet</span></div>';
     }
+
+    const pt = putTimingFor(b.ticker);
+    if (pt) row2 += '<div class="uni-row2" style="margin-top:4px">' + putTimingPill(pt.label, pt.why) +
+        (pt.weeklyOptions === false ? '<span class="uni-tag" title="No weekly options — monthly expiries only">📅 monthly</span>' : '') +
+        '</div>';
 
     const optionsBtnHtml = '<button type="button" class="uni-options-btn" data-ticker="' +
         escapeHtml(b.ticker) + '" title="Show active options plans for ' + escapeHtml(b.ticker) +
@@ -453,6 +494,7 @@ function renderTickerCard(ticker, plans) {
         : first.direction === 'SHORT' ? '#f87171'
             : '#94a3b8';
     const price = first.underlyingPrice ? '$' + first.underlyingPrice.toFixed(2) : '—';
+    const pt = putTimingFor(ticker);
 
     let body = '';
     plans.forEach((p, i) => { body += renderPlanCard(p, i + 1); });
@@ -468,6 +510,7 @@ function renderTickerCard(ticker, plans) {
                              margin-left:12px;font-family:var(--font-mono);
                              padding:2px 8px;background:${dirColor}22;
                              border-radius:var(--r)">${escapeHtml(first.direction)}</span>` : ''}
+                ${pt ? putTimingPill(pt.label, pt.why, 'pt-card') : ''}
             </div>
             <div style="font-size:18px;font-weight:700;color:var(--text);
                         font-family:var(--font-mono)">${price}</div>

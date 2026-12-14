@@ -598,3 +598,16 @@ a { color: var(--brand); }
     .uni-ticker { font-size: 15px; }
     #cookie-consent-banner { justify-content: flex-start; text-align: left; padding-bottom: 16px; }
 }
+
+/* ── Put timing pill (scanner column, ticker badges, plan cards) ── */
+.pt-pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700; cursor: help;
+    border: 1px solid transparent;
+}
+.pt-pill.ready    { background: rgba(34,197,94,.16);  color: #22c55e; border-color: rgba(34,197,94,.35); }
+.pt-pill.mid      { background: rgba(148,163,184,.12); color: var(--muted2); }
+.pt-pill.extended { background: rgba(96,165,250,.14); color: #60a5fa; }
+.pt-pill.falling  { background: rgba(249,115,22,.15); color: #fb923c; }
+.pt-pill.broken   { background: rgba(239,68,68,.14);  color: #f87171; }
+.pt-pill.pt-card  { margin-left: 8px; font-size: 11px; vertical-align: middle; }
