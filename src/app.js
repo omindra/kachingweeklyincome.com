@@ -313,6 +313,11 @@ const BEST_GROUPS = [
     ['Options', ['optBuy', 'optSell', 'lottery']]
 ];
 
+// Site-only names for a category (the export keeps the app's own label)
+const BEST_LABELS = {
+    lottery: '⚡ Big-move options (today)'
+};
+
 async function loadBest() {
     const meta = document.getElementById('best-meta');
     try {
@@ -375,7 +380,7 @@ function renderBest(categories) {
     const card = c => {
         used.add(c.key);
         return '<div class="bb-card">' +
-            '<div class="bb-cat">' + escapeHtml(c.label) + (c.note ? '<span class="bb-note">' + escapeHtml(c.note) + '</span>' : '') + '</div>' +
+            '<div class="bb-cat">' + escapeHtml(BEST_LABELS[c.key] || c.label) + (c.note ? '<span class="bb-note">' + escapeHtml(c.note) + '</span>' : '') + '</div>' +
             '<div class="bb-sides">' + bestSide(c.buys, 'b', c.buyLabel) + bestSide(c.sells, 's', c.sellLabel) + '</div>' +
             '</div>';
     };
