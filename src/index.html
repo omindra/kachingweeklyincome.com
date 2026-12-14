@@ -95,6 +95,7 @@
         <button class="tab-btn active" data-tab="plans">📊 Options</button>
         <button class="tab-btn" data-tab="scanner">🔎 Scanner</button>
         <button class="tab-btn" data-tab="tickers">📡 Tickers</button>
+        <button class="tab-btn" data-tab="best">🏆 Best</button>
     </div>
 
     <!-- ── Options tab ──────────────────────────────────────────────── -->
@@ -136,6 +137,17 @@
 
         <div id="universe-title" class="page-desc" style="margin-bottom:8px;font-weight:600"></div>
         <div class="universe-grid" id="universe-badges"></div>
+    </div>
+
+    <!-- ── Best by category tab ─────────────────────────────────────── -->
+    <div class="tab-pane" id="pane-best">
+        <div class="pane-toolbar">
+            <div class="meta-line" id="best-meta">Loading…</div>
+        </div>
+        <p class="bb-intro">The top picks from each stock list, read against today's market:
+            🟢 buy / call ideas on the left, 🔴 sell / put / avoid on the right — top 3 each side, as each list ranks them.</p>
+        <div id="best-market"></div>
+        <div id="best-results"></div>
     </div>
 
     <!-- Hidden until the initial data load settles — otherwise it flashes

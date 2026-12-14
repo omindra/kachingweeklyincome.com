@@ -20,7 +20,8 @@
 // fetched cross-origin from the bucket rather than bundled with the site.
 const DATA = {
     scanner: 'https://kachingweeklyincome-site.s3.us-east-1.amazonaws.com/data/kaching-scanner.json',
-    plans:   'https://kachingweeklyincome-site.s3.us-east-1.amazonaws.com/data/kaching-plans.json'
+    plans:   'https://kachingweeklyincome-site.s3.us-east-1.amazonaws.com/data/kaching-plans.json',
+    best:    'https://kachingweeklyincome-site.s3.us-east-1.amazonaws.com/data/best-by-category.json'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -30,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // or failure either way) — showing it immediately looks bad, since it'd
     // sit right under a bare "Loading…" line and then jump down once the
     // real content renders in.
-    Promise.allSettled([loadScanner(), loadPlans()]).then(() => {
+    Promise.allSettled([loadScanner(), loadPlans(), loadBest()]).then(() => {
         const disclaimer = document.getElementById('disclaimer-box');
         if (disclaimer) disclaimer.hidden = false;
     });
@@ -291,6 +292,92 @@ function signalClass(signal) {
         case 'FALLING KNIFE': return 'falling-knife';
         default:              return 'wait';
     }
+}
+
+// ── Best tab (🏆 Best by category) ──────────────────────────────────────
+// Each stock list's top buys and sells (exported by KachingExportService.exportBest).
+
+const BEST_GROUPS = [
+    ['Trend & long term', ['lt', 'stage', 'value']],
+    ['Short term', ['short', 'rocket', 'shorts']],
+    ['Contrarian — stretched or beaten down', ['oversold', 'overbought', 'bubble', 'laggard']],
+    ['Options', ['optBuy', 'optSell', 'lottery']]
+];
+
+async function loadBest() {
+    const meta = document.getElementById('best-meta');
+    try {
+        const res = await fetch(DATA.best);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const body = await res.json();
+        const t = body.data || {};
+        renderBestMarket(t.market || {});
+        renderBest(t.categories || []);
+        const at = t.at || body.exportedAt;
+        meta.textContent = at ? 'Data as of ' + new Date(at).toLocaleString() : '';
+    } catch (e) {
+        meta.textContent = '⚠ Could not load Best by category: ' + e.message;
+        document.getElementById('best-results').innerHTML =
+            '<div class="ke-empty">Data isn\'t available yet — check back soon.</div>';
+    }
+}
+
+function renderBestMarket(m) {
+    const weak = m.riskOff || m.regime === 'DOWN';
+    const regCls = { UP: 'up', DOWN: 'dn', MIXED: 'mid' }[m.regime] || '';
+    const vixCls = m.vixRegime === 'ELEVATED' || m.vixRegime === 'PANIC' ? 'dn' : m.vixRegime === 'LOW' ? 'up' : '';
+    document.getElementById('best-market').innerHTML = '<div class="bb-mkt">' +
+        (m.regime ? '<span class="bb-chip ' + regCls + '" title="' + escapeHtml(m.regimeReason || '') + '">Small caps ' +
+            escapeHtml(m.regime.toLowerCase()) + '</span>' : '') +
+        (m.sentiment ? '<span class="bb-chip ' + (m.riskOff ? 'dn' : 'up') + '" title="' + escapeHtml(m.sentimentReason || '') + '">' +
+            (m.riskOff ? 'S&amp;P 500 falling' : 'S&amp;P 500 rising') + '</span>' : '') +
+        (m.vix != null ? '<span class="bb-chip ' + vixCls + '">VIX ' + Number(m.vix).toFixed(1) + '</span>' : '') +
+        '<div class="bb-warn' + (weak ? '' : ' ok') + '">' + (weak
+            ? '<b>Falling market.</b> Buys and calls below are counter-trend — size small and wait for the chart to turn; sells and puts have the wind behind them.'
+            : '<b>Market supports buys.</b> Still check each chart before acting.') + '</div></div>';
+}
+
+/** "… 20270115 …" (option expiry) → "2027-Jan-15" */
+function bestWhy(why) {
+    return String(why || '').replace(/\b(20\d{6})\b/g, (d) => fmtExp(d));
+}
+
+function bestPick(p, cls) {
+    return '<div class="bb-pk ' + cls + '">' +
+        '<span class="t"><span class="tk">' + escapeHtml(p.ticker) + '</span>' +
+        (p.price != null ? '<span class="px">$' + Number(p.price).toFixed(2) + '</span>' : '') + '</span>' +
+        (p.why ? '<span class="wy">' + escapeHtml(bestWhy(p.why)) + '</span>' : '') + '</div>';
+}
+
+function bestSide(list, cls, label) {
+    const text = label || (cls === 'b' ? 'buy' : 'sell / avoid');
+    const dot = /^[a-z0-9]/i.test(text) ? (cls === 'b' ? '🟢 ' : '🔴 ') : '';   // labels like "📈 call" bring their own icon
+    const head = '<div class="bb-side ' + cls + '">' + dot + escapeHtml(text) + '</div>';
+    if (!(list || []).length) return '<div class="bb-col">' + head + '<div class="bb-none">—</div></div>';
+    return '<div class="bb-col">' + head + '<div class="bb-picks">' + list.map(p => bestPick(p, cls)).join('') + '</div></div>';
+}
+
+function renderBest(categories) {
+    const wrap = document.getElementById('best-results');
+    if (!categories.length) { wrap.innerHTML = '<div class="ke-empty">No picks yet — check back soon.</div>'; return; }
+    const byKey = {};
+    categories.forEach(c => byKey[c.key] = c);
+    const used = new Set();
+    const card = c => {
+        used.add(c.key);
+        return '<div class="bb-card">' +
+            '<div class="bb-cat">' + escapeHtml(c.label) + (c.note ? '<span class="bb-note">' + escapeHtml(c.note) + '</span>' : '') + '</div>' +
+            '<div class="bb-sides">' + bestSide(c.buys, 'b', c.buyLabel) + bestSide(c.sells, 's', c.sellLabel) + '</div>' +
+            '</div>';
+    };
+    let html = '';
+    BEST_GROUPS.forEach(([name, keys]) => {
+        const cs = keys.map(k => byKey[k]).filter(Boolean);
+        if (cs.length) html += '<div class="bb-grp">' + escapeHtml(name) + '</div>' + cs.map(card).join('');
+    });
+    const rest = categories.filter(c => !used.has(c.key));
+    if (rest.length) html += '<div class="bb-grp">Other</div>' + rest.map(card).join('');
+    wrap.innerHTML = html;
 }
 
 // ── Plans tab (universe badges + Active Diagonal Weekly Plans) ────────
