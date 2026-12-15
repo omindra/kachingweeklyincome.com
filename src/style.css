@@ -598,6 +598,7 @@ a { color: var(--brand); }
 @media (max-width: 640px) {
     .page-wrap { padding: 14px; }
     .site-header { padding: 12px 14px; position: static; }
+    .site-nav { width: 100%; justify-content: flex-end; }   /* nav sits under the brand on phones: keep it on the right */
     .help-card { scroll-margin-top: 16px; }
     .hero { flex-direction: column; gap: 12px; padding: 20px 16px 18px; }
     .hero::after { font-size: 130px; top: -16px; }
