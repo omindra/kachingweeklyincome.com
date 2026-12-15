@@ -214,13 +214,13 @@ function scoreTitle(c) {
     if (c.putTimingAdjust == null) return '';
     const a = c.putTimingAdjust;
     return ' title="Includes Put timing ' + (a > 0 ? '+' : '') + a.toFixed(0) +
-        ' points (🟢 Ready +15 · ⚪ Mid-range 0 · 🔵 Extended −10 · 🟠 Pulling back / Falling −15 · 🔴 Broken −25)"';
+        ' points (🟢 Ready +15 · ⚪ Neutral 0 · 🔵 Extended −10 · 🟠 Pulling back / Falling −15 · 🔴 Broken −25)"';
 }
 
 // ── Put timing ─────────────────────────────────────────────────────────
 // Is now a good time to SELL puts on this stock? From how far it sits off its
 // 1-year high, its 20/50/200-day averages, RSI and the past week:
-//   🟢 Ready — pulled back, sell puts      ⚪ Mid-range — no edge either way
+//   🟢 Ready — pulled back, sell puts      ⚪ Neutral — no clear signal
 //   🔵 Extended — near the high: buy the long (insurance) put, wait to sell
 //   🟠 Pulling back (uptrend intact) / Falling — still dropping, wait
 //   🔴 Broken — below its averages, wait for a base
@@ -232,6 +232,7 @@ const PUT_TIMING_TONE = { '🟢': 'ready', '🔵': 'extended', '⚪': 'mid', '�
 function putTimingPill(label, why, extraCls) {
     if (!label) return '<span class="dim">—</span>';
     const tone = PUT_TIMING_TONE[Array.from(label)[0]] || 'mid';
+    label = label.replace('Mid-range', 'Neutral');   // exports before 2026-12-15 say Mid-range
     const tip = label + (why ? ' — ' + why : '');
     return '<span class="pt-pill ' + tone + (extraCls ? ' ' + extraCls : '') + '" title="' + escapeHtml(tip) + '">' +
         escapeHtml(label.split(' — ')[0]) + '</span>';
