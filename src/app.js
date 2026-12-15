@@ -214,7 +214,7 @@ function scoreTitle(c) {
     if (c.putTimingAdjust == null) return '';
     const a = c.putTimingAdjust;
     return ' title="Includes Put timing ' + (a > 0 ? '+' : '') + a.toFixed(0) +
-        ' (🟢 Ready +15 · ⚪ Mid-range 0 · 🔵 Extended −10 · 🟠 Falling −15 · 🔴 Broken −25)"';
+        ' points (🟢 Ready +15 · ⚪ Mid-range 0 · 🔵 Extended −10 · 🟠 Pulling back / Falling −15 · 🔴 Broken −25)"';
 }
 
 // ── Put timing ─────────────────────────────────────────────────────────
@@ -222,7 +222,9 @@ function scoreTitle(c) {
 // 1-year high, its 20/50/200-day averages, RSI and the past week:
 //   🟢 Ready — pulled back, sell puts      ⚪ Mid-range — no edge either way
 //   🔵 Extended — near the high: buy the long (insurance) put, wait to sell
-//   🟠 Falling — still dropping, wait      🔴 Broken — below its averages, wait for a base
+//   🟠 Pulling back (uptrend intact) / Falling — still dropping, wait
+//   🔴 Broken — below its averages, wait for a base
+// Ready stays Ready until RSI passes 50. Each moves the scanner score by the points in brackets on Help.
 
 const PUT_TIMING_TONE = { '🟢': 'ready', '🔵': 'extended', '⚪': 'mid', '🟠': 'falling', '🔴': 'broken' };
 
