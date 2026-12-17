@@ -310,7 +310,7 @@ function signalClass(signal) {
 // Each stock list's top buys and sells (exported by KachingExportService.exportBest).
 
 const BEST_GROUPS = [
-    ['Trend & long term', ['lt', 'stage', 'value', 'ipo']],
+    ['Trend & long term', ['lt', 'stage', 'kot', 'value', 'ipo']],
     ['Short term', ['short', 'rocket', 'shorts']],
     ['Contrarian — stretched or beaten down', ['oversold', 'overbought', 'bubble', 'laggard']],
     ['Options', ['optBuy', 'optSell', 'lottery']]
@@ -368,7 +368,7 @@ function bestPick(p, cls) {
 
 function bestSide(list, cls, label) {
     const text = label || (cls === 'b' ? 'buy' : 'sell / avoid');
-    const dot = /^[a-z0-9]/i.test(text) ? (cls === 'b' ? '🟢 ' : '🔴 ') : '';   // labels like "📈 call" bring their own icon
+    const dot = /^[a-z0-9]/i.test(text) ? (cls === 'b' ? '🟢 ' : cls === 'w' ? '👀 ' : '🔴 ') : '';   // labels like "📈 call" bring their own icon
     const head = '<div class="bb-side ' + cls + '">' + dot + escapeHtml(text) + '</div>';
     if (!(list || []).length) return '<div class="bb-col">' + head + '<div class="bb-none">—</div></div>';
     return '<div class="bb-col">' + head + '<div class="bb-picks">' + list.map(p => bestPick(p, cls)).join('') + '</div></div>';
@@ -384,7 +384,9 @@ function renderBest(categories) {
         used.add(c.key);
         return '<div class="bb-card">' +
             '<div class="bb-cat">' + escapeHtml(BEST_LABELS[c.key] || c.label) + (c.note ? '<span class="bb-note">' + escapeHtml(c.note) + '</span>' : '') + '</div>' +
-            '<div class="bb-sides">' + bestSide(c.buys, 'b', c.buyLabel) + bestSide(c.sells, 's', c.sellLabel) + '</div>' +
+            // a 👀 watch list on the right (🚀 Koteshwar's "about to trigger") is amber, not a sell
+            '<div class="bb-sides">' + bestSide(c.buys, 'b', c.buyLabel)
+                + bestSide(c.sells, String(c.sellLabel || '').startsWith('👀') ? 'w' : 's', c.sellLabel) + '</div>' +
             '</div>';
     };
     let html = '';
