@@ -157,12 +157,17 @@ function renderScannerTable(candidates, query) {
     const sorted = candidates.slice().sort((a, b) => b.totalScore - a.totalScore);
     wrap.innerHTML =
         '<div class="ke-table-wrap"><table class="ke-table"><thead><tr>' +
-        '<th>Ticker</th><th>Score</th><th>Signal</th>' +
-        '<th title="Put timing — is now a good time to sell puts on this stock? Hover a cell for why.">Put timing</th>' +
+        '<th>Ticker</th><th title="Overall score, 0–100 — higher is better">Score</th><th title="What to do now — see Help for each label">Signal</th>' +
+        '<th title="Is now a good time to sell puts on this stock? Hover a cell for why.">Put timing</th>' +
         '<th>Price</th>' +
-        '<th>Laggard</th><th>RSI</th><th>MACD</th><th>Trend</th>' +
-        '<th>RS vs SPY</th><th>IV Rank</th><th>Liquidity</th>' +
-        '<th title="Days to next earnings — sector ETFs have none">Earnings</th>' +
+        '<th title="Did worse than the market lately? (one that stopped falling can be a good start)">Laggard</th>' +
+        '<th title="0–100 gauge: under 30 fell a lot, over 70 rose a lot. ✓ = turning up">RSI</th>' +
+        '<th title="Is the push turning up? ✓ = yes">MACD</th>' +
+        '<th title="Above the 50-day and 200-day averages? ✓ = yes">Trend</th>' +
+        '<th title="Doing better or worse than the S&amp;P 500">RS vs SPY</th>' +
+        '<th title="Are options on it expensive right now vs its own last year? Higher pays sellers more">IV Rank</th>' +
+        '<th title="How easy the options are to trade">Liquidity</th>' +
+        '<th title="Days until the next earnings report — funds (ETFs) have none">Earnings</th>' +
         '<th>Plans</th>' +
         '</tr></thead><tbody>' +
         sorted.map(scannerRowHtml).join('') +
@@ -178,7 +183,7 @@ function signalBadge(c) {
     const needsWarn = c.signal === 'TOO EXTENDED' && dropped;
     const cls = needsWarn ? 'too-extended-warn' : signalClass(c.signal);
     const title = escapeHtml(c.reasoning || '') +
-        (dropped ? ' — score dropped from ' + c.previousTotalScore.toFixed(0) +
+        (dropped ? ' — score fell from ' + c.previousTotalScore.toFixed(0) +
             ' to ' + c.totalScore.toFixed(0) + ' since last scan' : '');
     return { cls, title };
 }
@@ -205,7 +210,7 @@ function scannerRowHtml(c) {
         '<td>' + c.liquidityScore.toFixed(1) + '/5</td>' +
         '<td>' + earningsCell(c) + '</td>' +
         '<td><a href="#" class="ke-plans-link" data-ticker="' + escapeHtml(c.ticker) +
-            '" title="Show active options plays for ' + escapeHtml(c.ticker) + '">Options →</a></td>' +
+            '" title="See the trade ideas for ' + escapeHtml(c.ticker) + '">Options →</a></td>' +
         '</tr>';
 }
 
@@ -248,10 +253,9 @@ function laggardCell(c) {
     const sign = c.relativePerfPct >= 0 ? '+' : '';
     const pp = sign + c.relativePerfPct.toFixed(0) + 'pp';
     const rank = c.relativePercentileRank != null ? c.relativePercentileRank.toFixed(0) : null;
-    let tip = c.ticker + "'s 1yr return is " + pp + ' vs SPY (pp = percentage points, sector minus SPY).';
+    let tip = c.ticker + ' did ' + pp + ' vs the S&P 500 over the last year (pp = percentage points).';
     if (rank != null) {
-        tip += ' That ranks in the ' + rank + 'th percentile of every ticker scanned that day ' +
-            '(p0 = worst laggard, p100 = best outperformer).';
+        tip += ' Rank: ' + rank + ' out of 100 among everything we scanned (0 = did the worst, 100 = did the best).';
     }
     return '<span class="ke-help" title="' + escapeHtml(tip) + '">' +
         c.laggardScore.toFixed(0) + '/20 (' + pp + (rank != null ? ', p' + rank : '') + ')</span>';
@@ -280,8 +284,8 @@ function macdCell(c) {
 function ivCell(c) {
     const pts = c.volatilityScore.toFixed(0) + '/10';
     const tip = c.ivRank != null
-        ? 'IV Rank ' + c.ivRank.toFixed(0) + ' — 40-80 scores full points (good premium, not crush risk)'
-        : 'No IV history yet for this ticker — scored as neutral, not penalized';
+        ? 'IV Rank ' + c.ivRank.toFixed(0) + ' — 40 to 80 gets full points: options pay well, but not so high that prices could suddenly drop'
+        : 'Not enough history yet for this ticker — scored as neutral';
     return '<span class="ke-help" title="' + escapeHtml(tip) + '">' + pts + '</span>';
 }
 
@@ -291,7 +295,7 @@ function earningsCell(c) {
     const label = d === 0 ? 'Today' : d + 'd';
     if (d <= EARNINGS_WARNING_DAYS) {
         return '<span class="ke-earnings-warn" title="Earnings in ' + d +
-            ' day(s)">📅 ' + label + '</span>';
+            ' day(s) — prices can jump on the report">📅 ' + label + '</span>';
     }
     return '<span class="dim">' + label + '</span>';
 }
@@ -350,8 +354,8 @@ function renderBestMarket(m) {
             (m.riskOff ? 'S&amp;P 500 falling' : 'S&amp;P 500 rising') + '</span>' : '') +
         (m.vix != null ? '<span class="bb-chip ' + vixCls + '">VIX ' + Number(m.vix).toFixed(1) + '</span>' : '') +
         '<div class="bb-warn' + (weak ? '' : ' ok') + '">' + (weak
-            ? '<b>Falling market.</b> Buys and calls below are counter-trend — size small and wait for the chart to turn; sells and puts have the wind behind them.'
-            : '<b>Market supports buys.</b> Still check each chart before acting.') + '</div></div>';
+            ? '<b>The market is falling.</b> Buying now goes against it — buy small, or wait for the chart to turn up. Sells and puts go with it.'
+            : '<b>The market is going up — good for buying.</b> Still check each chart first.') + '</div></div>';
 }
 
 /** "… 20270115 …" (option expiry) → "2027-Jan-15" */
@@ -466,8 +470,8 @@ function renderUniverseBadges(badges, query) {
     if (!allBadges.length) { wrap.innerHTML = ''; title.textContent = ''; return; }
     const total = universeCountTotal != null ? universeCountTotal : allBadges.length;
     title.textContent = query
-        ? '📡 Kaching Universe — ' + badges.length + ' of ' + total + ' tickers match "' + escapeHtml(query) + '"'
-        : '📡 Kaching Universe — ' + total + ' tickers';
+        ? '📡 Stocks and funds — ' + badges.length + ' of ' + total + ' match "' + escapeHtml(query) + '"'
+        : '📡 All the stocks and funds we follow — ' + total;
     wrap.innerHTML = badges.length
         ? badges.map(badgeHtml).join('')
         : '<div class="ke-empty">No tickers match "' + escapeHtml(query) + '".</div>';
@@ -489,7 +493,7 @@ function badgeHtml(b) {
     let scoreHtml = '';
     if (b.strategyScore != null) {
         const cls = b.strategyScore >= 70 ? 's-high' : (b.strategyScore >= 50 ? 's-mid' : 's-low');
-        scoreHtml = '<span class="uni-strat-score ' + cls + '" title="Latest Weekly Income Diagonal plan score">' +
+        scoreHtml = '<span class="uni-strat-score ' + cls + '" title="Score of its latest weekly income trade idea">' +
             Math.round(b.strategyScore) + '</span>';
     }
 
@@ -511,10 +515,10 @@ function badgeHtml(b) {
             '</div>';
 
         const tags = [];
-        if (b.inFvgZone) tags.push('<span class="uni-tag fvg" title="Price in FVG zone">FVG</span>');
-        if (b.bosDetected) tags.push('<span class="uni-tag bos" title="Break of Structure detected">BOS</span>');
-        if (b.chochDetected) tags.push('<span class="uni-tag choch" title="Change of Character detected">CHoCH</span>');
-        if (b.highConviction) tags.push('<span class="uni-tag fire" title="High-conviction setup">🔥</span>');
+        if (b.inFvgZone) tags.push('<span class="uni-tag fvg" title="FVG: price is in a gap left by a fast move — it often comes back to fill it">FVG</span>');
+        if (b.bosDetected) tags.push('<span class="uni-tag bos" title="BOS: price broke past its last swing high or low — the trend may be continuing">BOS</span>');
+        if (b.chochDetected) tags.push('<span class="uni-tag choch" title="CHoCH: the trend may be changing direction">CHoCH</span>');
+        if (b.highConviction) tags.push('<span class="uni-tag fire" title="A strong setup">🔥</span>');
         if (tags.length) row2 += '<div class="uni-row2" style="margin-top:3px">' + tags.join('') + '</div>';
     } else {
         row2 = '<div class="uni-row2" style="margin-top:3px"><span class="uni-no-screener">no screener data yet</span></div>';
@@ -526,7 +530,7 @@ function badgeHtml(b) {
         '</div>';
 
     const optionsBtnHtml = '<button type="button" class="uni-options-btn" data-ticker="' +
-        escapeHtml(b.ticker) + '" title="Show active options plans for ' + escapeHtml(b.ticker) +
+        escapeHtml(b.ticker) + '" title="See the trade ideas for ' + escapeHtml(b.ticker) +
         '">📊</button>';
 
     return '<div class="uni-badge ' + biasCls + '" title="' + escapeHtml(b.notes || b.ticker) + '">' +
@@ -551,13 +555,13 @@ function renderPlansTable(allPlansForTab) {
         : allPlansForTab.filter(p => p.ticker.toUpperCase().includes(q));
 
     title.textContent = q
-        ? '📊 Active Options Plays — ' + plans.length + ' matching "' + plansTickerQuery.trim() + '"'
-        : '📊 Active Options Plays — ' + plans.length + ' candidates';
+        ? '📊 Trade ideas — ' + plans.length + ' matching "' + plansTickerQuery.trim() + '"'
+        : '📊 Trade ideas — ' + plans.length + ' right now';
 
     if (!plans.length) {
         wrap.innerHTML = '<div class="ke-empty">' +
-            (q ? 'No active plans match "' + escapeHtml(plansTickerQuery.trim()) + '".'
-               : 'No active plans right now — check back soon.') +
+            (q ? 'No trade ideas match "' + escapeHtml(plansTickerQuery.trim()) + '".'
+               : 'No trade ideas right now — check back soon.') +
             '</div>';
         return;
     }
@@ -632,11 +636,11 @@ function expirationWindowInfo(w) {
     if (!w) return null;
     const label = w.charAt(0) + w.slice(1).toLowerCase();
     const tooltips = {
-        EXTENDED: 'The long (insurance) leg is dated further out than usual, so it needs replacing less often.',
-        STANDARD: 'The long (insurance) leg uses this strategy\'s typical expiration window.',
-        NEAR: 'The long (insurance) leg is dated closer than usual, so it will need replacing sooner.'
+        EXTENDED: 'The insurance put lasts longer than usual, so you replace it less often.',
+        STANDARD: 'The insurance put lasts the usual time (about 3 to 5 months).',
+        NEAR: 'The insurance put ends sooner than usual, so you will replace it sooner.'
     };
-    return { label, tooltip: tooltips[w] || 'How far out this plan\'s long (insurance) leg is dated.' };
+    return { label, tooltip: tooltips[w] || 'How long this plan\'s insurance put lasts.' };
 }
 
 function renderPlanCard(p, rank) {
@@ -701,10 +705,10 @@ function renderPlanCard(p, rank) {
                 </span>
             </div>
             <div style="font-family:var(--font-mono);font-size:14px;
-                        font-weight:700;color:${scoreColor}" title="Trade quality score for this specific plan, out of 100.">
+                        font-weight:700;color:${scoreColor}" title="How good this trade idea looks, out of 100.">
                 <span style="color:var(--muted);font-weight:400;font-size:9px;
                              text-transform:uppercase;letter-spacing:0.05em;
-                             margin-right:5px">Strategy Score</span>${score.toFixed(1)}/100
+                             margin-right:5px">Score</span>${score.toFixed(1)}/100
             </div>
         </div>
         <div style="font-family:var(--font-mono);font-size:11px;color:var(--text);
@@ -737,7 +741,7 @@ function renderWhyBox(reasoning) {
                 border-radius:var(--r);padding:12px 14px;margin-top:2px">
         <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;
                     font-size:11px;font-weight:700;color:#60a5fa">
-            <span>💡</span><span>Why this setup</span>
+            <span>💡</span><span>Why this idea</span>
         </div>
         <div style="font-size:12px;color:var(--text);line-height:1.6">${escapeHtml(main.trim())}</div>
         ${setupChips ? `<div style="margin-top:2px">${setupChips}</div>` : ''}
