@@ -81,6 +81,7 @@
         <a href="#numbers">The numbers</a>
         <a href="#week-to-week">Week to week</a>
         <a href="#rules">Rules we follow</a>
+        <a href="#log">Sample log</a>
         <a href="#tips">Tips</a>
         <a href="#weinstein">Stan Weinstein</a>
         <a href="#koteshwar">Brad Koteshwar</a>
@@ -200,6 +201,62 @@
                 bad week, they all fall together.</li>
             <li><strong>Keep a journal.</strong> Write down each trade, the next earnings date, what each week paid or
                 cost, and why you did it. It's how you learn what works for you.</li>
+        </ul>
+    </section>
+
+    <section class="help-card accent-green" id="log">
+        <div class="help-card-head">
+            <span class="help-icon">📒</span>
+            <h2>How to log it — a sample journal</h2>
+        </div>
+        <p>
+            Keep one page per stock. Write the insurance put at the top, then one row per week. Add every
+            week's result to a running total, so you can see the weekly puts paying off the insurance.
+            This is a <strong>made-up example</strong> (stock XYZ, 2 contracts) to show the layout — not a real trade.
+        </p>
+        <p><strong>Top of the page:</strong> XYZ · started at $50.00 · next earnings: week 6 ·
+            <strong>insurance: bought 2 × $45 put, ~120 days out, at $2.00 = <span style="color:#f87171;font-weight:700">−$400</span></strong>.
+            Worst case per contract: ($50 − $45 − $0.60) × 100 = $440.</p>
+        <div style="overflow-x:auto">
+        <table class="glossary-table" style="min-width:620px">
+            <thead>
+                <tr><th>Week</th><th>Stock</th><th>Weekly put sold</th><th>What happened</th><th>Week +/−</th><th>Running</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>$50.00</td><td>2 × $50 @ $0.60</td><td>Closed at $51.20 — expired worthless, kept it all</td>
+                    <td style="color:#34d399;font-weight:700">+$120</td><td>+$120</td></tr>
+                <tr><td>2</td><td>$51.20</td><td>2 × $51 @ $0.55</td><td>Jumped to $54 on Tuesday. Bought back at $0.10 and sold
+                    the same week's $54 @ $0.40 (double dip) — both expired</td>
+                    <td style="color:#34d399;font-weight:700">+$170</td><td>+$290</td></tr>
+                <tr><td>3</td><td>$53.80</td><td>2 × $54 @ $0.60</td><td>Fell to $52.10. Bought back at $1.95 late Friday
+                    and rolled to next week</td>
+                    <td style="color:#f87171;font-weight:700">−$270</td><td>+$20</td></tr>
+                <tr><td>4</td><td>$52.10</td><td>2 × $52 @ $1.20</td><td>Higher premium after the dip covered last week.
+                    Closed at $53.00 — expired</td>
+                    <td style="color:#34d399;font-weight:700">+$240</td><td>+$260</td></tr>
+                <tr><td>5</td><td>$53.00</td><td>2 × $53 @ $0.55</td><td>By Wednesday 80% was kept — bought back at $0.10</td>
+                    <td style="color:#34d399;font-weight:700">+$90</td><td>+$350</td></tr>
+                <tr><td>6</td><td>$53.40</td><td style="color:var(--muted2)">— none —</td><td>Earnings this week: sat out</td>
+                    <td>$0</td><td>+$350</td></tr>
+                <tr><td>7</td><td>$55.40</td><td>2 × $55 @ $0.70</td><td>Two days after earnings. Expired</td>
+                    <td style="color:#34d399;font-weight:700">+$140</td><td>+$490</td></tr>
+                <tr><td>Insurance</td><td></td><td>Sold 2 × $45 put @ $0.90</td><td>Closed a month before it ended
+                    (paid $400, got back $180)</td>
+                    <td style="color:#f87171;font-weight:700">−$220</td><td><strong>+$270</strong></td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p><strong>Reading it:</strong> the weekly puts brought in <span style="color:#34d399;font-weight:700">+$490</span>, the insurance cost
+            <span style="color:#f87171;font-weight:700">−$220</span> in the end, so the trade made <strong>+$270</strong> over 7 weeks on 2 contracts.
+            Week 3 was a loss, but the roll in week 4 paid it back — that's normal.</p>
+        <ul class="help-list">
+            <li><strong>Week +/−</strong> = what you sold the put for, minus what you paid to buy it back (0 if it
+                expired), × 100 × contracts. Week 2: ($0.55 − $0.10 + $0.40) × 200 = $170.</li>
+            <li><strong>Running</strong> adds every week together. When it passes what the insurance cost, the
+                insurance is paid for and the rest is profit.</li>
+            <li><strong>The insurance row</strong> goes in when you close it: what you sold it for minus what you paid.</li>
+            <li>Also write <strong>why</strong> you did each thing (rolled, double dip, sat out). In a few months you won't
+                remember, and that's where the lessons are.</li>
         </ul>
     </section>
 

@@ -749,7 +749,8 @@ function renderWhyBox(reasoning) {
                     font-size:11px;font-weight:700;color:#60a5fa">
             <span>💡</span><span>Why this idea</span>
         </div>
-        <div style="font-size:12px;color:var(--text);line-height:1.6">${escapeHtml(main.trim())}</div>
+        <div style="font-size:12px;color:var(--text);line-height:1.6">${main.trim().split('\n')
+            .map(l => `<div style="margin:2px 0">${escapeHtml(l.trim())}</div>`).join('')}</div>
         ${setupChips ? `<div style="margin-top:2px">${setupChips}</div>` : ''}
     </div>`;
 }
