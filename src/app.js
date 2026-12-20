@@ -160,14 +160,14 @@ function renderScannerTable(candidates, query) {
     wrap.innerHTML =
         '<div class="ke-table-wrap"><table class="ke-table"><thead><tr>' +
         '<th>Ticker</th><th title="Overall score, 0–100 — higher is better">Score</th><th title="What to do now — see Help for each label">Signal</th>' +
-        '<th title="Is now a good time to sell puts on this stock? Hover a cell for why.">Put timing</th>' +
+        '<th title="Is now a good time to sell puts on this stock? Hover over a cell to see why.">Put timing</th>' +
         '<th>Price</th>' +
-        '<th title="Did worse than the market lately? (one that stopped falling can be a good start)">Laggard</th>' +
+        '<th title="Did worse than the market lately? (One that stopped falling can be a good start.)">Laggard</th>' +
         '<th title="0–100 gauge: under 30 fell a lot, over 70 rose a lot. ✓ = turning up">RSI</th>' +
         '<th title="Is the push turning up? ✓ = yes">MACD</th>' +
         '<th title="Above the 50-day and 200-day averages? ✓ = yes">Trend</th>' +
         '<th title="Doing better or worse than the S&amp;P 500">RS vs SPY</th>' +
-        '<th title="Are options on it expensive right now vs its own last year? Higher pays sellers more">IV Rank</th>' +
+        '<th title="Are its options expensive right now compared with its own past year? Higher pays sellers more.">IV Rank</th>' +
         '<th title="How easy the options are to trade">Liquidity</th>' +
         '<th title="Days until the next earnings report — funds (ETFs) have none">Earnings</th>' +
         '<th>Plans</th>' +
@@ -244,7 +244,7 @@ function putTimingPill(label, why, extraCls, prefix) {
     const tip = label + (why ? ' — ' + why : '');
     let text = label.split(' — ')[0];
     // With a prefix (trade-idea cards): "Put timing: Neutral" — the colour carries the state, no emoji
-    // (the ⚪ / 🟢 dots can show as "?" on some phones), same style as "Screener: bullish"
+    // (the ⚪ / 🟢 dots can show as "?" on some phones), same style as "Screener: Bullish"
     if (prefix) text = prefix + text.replace(/^[^A-Za-z]+/, '');
     return '<span class="pt-pill ' + tone + (extraCls ? ' ' + extraCls : '') + '" title="' + escapeHtml(tip) + '">' +
         escapeHtml(text) + '</span>';
@@ -535,7 +535,7 @@ function fmtExp(exp) {
 
 /** The screener's direction as a read of the chart, so it isn't mistaken for "short this stock". */
 function screenerLabel(direction) {
-    return direction === 'BUY' ? 'Screener: bullish' : direction === 'SHORT' ? 'Screener: bearish' : 'Screener: neutral';
+    return direction === 'BUY' ? 'Screener: Bullish' : direction === 'SHORT' ? 'Screener: Bearish' : 'Screener: Neutral';
 }
 
 function renderTickerCard(ticker, plans) {
