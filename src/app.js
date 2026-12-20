@@ -74,6 +74,17 @@ function initTabs() {
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
+
+    // kaching.html#guide / #log (linked from Help): open 📖 How to use and jump to the section
+    const openFromHash = () => {
+        const id = location.hash.slice(1);
+        if (id !== 'guide' && id !== 'log') return;
+        switchTab('guide');
+        const el = document.getElementById(id === 'log' ? 'log' : 'pane-guide');
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
 }
 
 function switchTab(name) {
