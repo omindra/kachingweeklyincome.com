@@ -611,11 +611,11 @@ function renderPlanCard(p, rank) {
                 ? `<span class="kc-role" title="${escapeHtml(windowInfo.tooltip)}">🛡 ${escapeHtml(windowInfo.label)}</span>`
                 : '<span class="kc-role" title="The put you sell each week — it pays you">💵 Weekly income</span>';
         legs += `<div class="kc-leg">
-            <span style="color:${aColor};font-weight:700">${arrow} ${action}</span>
-            ${rightFull}
-            <span style="color:var(--text);font-weight:700">$${strike != null ? (strike % 1 ? strike.toFixed(2) : strike.toFixed(0)) : '?'}</span>
-            <span style="color:var(--muted)">${fmtExp(exp)}
-            ${premium != null ? ' @ $' + premium.toFixed(2) : ''}</span>
+            <span class="kc-act" style="color:${aColor}">${arrow} ${action}</span>
+            <span class="kc-right">${rightFull}</span>
+            <span class="kc-strike">$${strike != null ? (strike % 1 ? strike.toFixed(2) : strike.toFixed(0)) : '?'}</span>
+            <span class="kc-exp">${fmtExp(exp)}</span>
+            <span class="kc-prem">${premium != null ? '@ $' + premium.toFixed(2) : ''}</span>
             ${role}
         </div>`;
     }
