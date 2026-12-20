@@ -489,10 +489,11 @@ function renderPlansTable(allPlansForTab) {
     wrap.innerHTML = html;
 }
 
-/** How a signal is shown: "Kaching Put" (the data keeps "KACHING PUT"); the others as they are. */
+/** How a signal is shown: each word capitalised — "Kaching Put", "Watch", "Wait", "Too Extended", "Falling Knife". */
 function signalText(signal) {
     if (!signal) return '—';
-    return signal === 'KACHING PUT' ? 'Kaching Put' : signal;
+    // "KACHING PUT" → "Kaching Put", "FALLING KNIFE" → "Falling Knife" … (the data keeps the capitals)
+    return signal.toLowerCase().replace(/\b[a-z]/g, ch => ch.toUpperCase());
 }
 
 const SIGNAL_RANK = { 'KACHING PUT': 0, 'WATCH': 1, 'WAIT': 2, 'TOO EXTENDED': 3, 'FALLING KNIFE': 4 };
