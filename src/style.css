@@ -773,3 +773,8 @@ a { color: var(--brand); }
 .kg-tag.go    { color: #34d399; background: rgba(52,211,153,.12); }
 .kg-tag.watch { color: #fbbf24; background: rgba(251,191,36,.12); }
 .kg-tag.stop  { color: #f87171; background: rgba(248,113,113,.10); }
+/* card pills all get a thin border in their own colour */
+.kc-pills .pt-pill.mid      { border-color: rgba(148,163,184,.35); }
+.kc-pills .pt-pill.extended { border-color: rgba(96,165,250,.40); }
+.kc-pills .pt-pill.falling  { border-color: rgba(249,115,22,.40); }
+.kc-pills .pt-pill.broken   { border-color: rgba(239,68,68,.40); }
