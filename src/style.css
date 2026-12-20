@@ -718,3 +718,25 @@ a { color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { .home-card { transition: none; } .home-card:hover { transform: none; } }
 @media (max-width: 760px) { .home-cards { grid-template-columns: 1fr; } }
 .hero-best::after { content: none; }
+
+/* ── Help: sample trade tracker (spreadsheet look, 2026-12-19) ─────────── */
+.kt-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid #2b4a75; }
+.kt { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 12px; background: #0b1220; }
+.kt th, .kt td { border: 1px solid #1d2f4a; padding: 7px 8px; text-align: right; vertical-align: top; }
+.kt .kt-title td { background: #14284a; color: #fff; font-size: 20px; font-weight: 800; text-align: center;
+                   letter-spacing: .5px; padding: 12px; border-color: #14284a; }
+.kt .kt-info td { background: #0f1a2e; text-align: left; font-family: var(--font-mono); color: var(--muted2); }
+.kt .kt-info b { color: #fff; }
+.kt .kt-section td { background: #1b3b66; color: #dbeafe; font-weight: 700; font-style: italic; text-align: center;
+                     letter-spacing: 1px; text-transform: uppercase; font-size: 11px; }
+.kt thead th, .kt .kt-cols th { background: #2c5a94; color: #fff; font-size: 10px; font-weight: 700; text-align: center;
+                                text-transform: uppercase; letter-spacing: .5px; line-height: 1.3; }
+.kt td { font-family: var(--font-mono); color: var(--text); white-space: nowrap; }
+.kt td.kt-note { text-align: left; white-space: normal; font-family: inherit; color: var(--muted2); min-width: 230px; }
+.kt td.kt-exit, .kt th.kt-exit { background: rgba(250, 204, 21, .10); }
+.kt .kt-cols th.kt-exit { background: #8a6d1d; }
+.kt td.up { color: #34d399; font-weight: 700; }
+.kt td.dn { color: #f87171; font-weight: 700; }
+.kt tr.kt-skip td { color: var(--muted); font-style: italic; }
+.kt tr.kt-total td { background: #14284a; color: #fff; font-weight: 800; }
+.kt tr:not(.kt-title):not(.kt-section):not(.kt-total):hover td { background-color: rgba(96, 165, 250, .06); }
