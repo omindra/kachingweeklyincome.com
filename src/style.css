@@ -800,3 +800,9 @@ a { color: var(--brand); }
     .kc-plan { padding: 12px 10px; }
 }
 .kt .kt-cols th:nth-child(3) { min-width: 84px; }   /* "Stock price at trade" on two lines, like the PDF */
+
+/* Phones (iPhone 17 is 402 pt wide): all text about 1 pt larger (2026-12-19). Safari and Chrome scale every
+   text size by this, so the 12–14 px body text reads at ~13–15 px without touching each rule. */
+@media (max-width: 640px) {
+    html, body { -webkit-text-size-adjust: 108%; text-size-adjust: 108%; }
+}
