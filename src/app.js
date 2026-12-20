@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initTabs();
 
-    // Scanner "Options →" links jump to the Options tab filtered to that ticker.
+    // Scanner ticker and "Options →" links jump to the Options tab filtered to that ticker.
     document.getElementById('scanner-results').addEventListener('click', (e) => {
         const link = e.target.closest('.ke-plans-link');
         if (!link) return;
@@ -53,12 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
         showPlansForTicker(link.dataset.ticker);
     });
 
-    // Tickers tab "📊 Options" buttons do the same thing.
-    document.getElementById('universe-badges').addEventListener('click', (e) => {
-        const btn = e.target.closest('.uni-options-btn');
-        if (!btn) return;
-        showPlansForTicker(btn.dataset.ticker);
-    });
 
     // Ticker filter inputs — each tab filters its own already-loaded data,
     // no refetch needed.
@@ -70,10 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
         plansTickerQuery = e.target.value;
         plansExactMatch = false; // manual typing always goes back to substring search
         renderPlansTable(allPlans);
-    });
-    document.getElementById('tickers-ticker-filter').addEventListener('input', (e) => {
-        tickersQuery = e.target.value;
-        applyTickersFilter();
     });
 
 });
@@ -110,7 +100,6 @@ async function loadScanner() {
         renderEarningsBanner(candidates);
         applyScannerFilter();
         if (allPlans.length) renderPlansTable(allPlans);   // trade ideas sort by the scanner's verdict
-        if (allBadges.length) applyTickersFilter();          // …and so do the Tickers
         meta.textContent = scanAt
             ? 'Scan from ' + new Date(scanAt).toLocaleString() + '  ·  ' + candidates.length + ' tickers'
             : candidates.length + ' tickers';
@@ -197,7 +186,8 @@ function scannerRowHtml(c) {
     const rowCls = badge.cls === 'kaching-put' ? 'buy'
         : (badge.cls === 'falling-knife' || badge.cls === 'too-extended-warn' ? 'short' : '');
     return '<tr' + (rowCls ? ' class="' + rowCls + '"' : '') + '>' +
-        '<td class="ticker">' + escapeHtml(c.ticker) + '</td>' +
+        '<td class="ticker"><a href="#" class="ke-plans-link ke-ticker-link" data-ticker="' + escapeHtml(c.ticker) +
+            '" title="See the trade ideas for ' + escapeHtml(c.ticker) + '">' + escapeHtml(c.ticker) + '</a></td>' +
         '<td><span class="ke-score ' + scoreCls + '"' + scoreTitle(c) + '>' + c.totalScore.toFixed(0) + '</span></td>' +
         '<td><span class="ke-signal ' + badge.cls + '" title="' + badge.title + '">' +
             escapeHtml(c.signal || '—') + '</span></td>' +
@@ -416,26 +406,20 @@ async function loadPlans() {
     // carries diagonalPlans + universeBadges together) — just rendered into
     // two separate tab panes now.
     const meta = document.getElementById('plans-meta');
-    const tickersMeta = document.getElementById('tickers-meta');
     try {
         const res = await fetch(DATA.plans);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const body = await res.json();
         const data = body.data || {};
-        allBadges = data.universeBadges || [];
-        universeCountTotal = data.universeCount;
         allPlans = data.diagonalPlans || [];
         putTimingByTicker = data.putTiming || {};
-        applyTickersFilter();
         renderPlansTable(allPlans);
         const asOf = body.exportedAt
             ? 'Data as of ' + new Date(body.exportedAt).toLocaleString()
             : '';
         meta.textContent = asOf;
-        tickersMeta.textContent = asOf;
     } catch (e) {
         meta.textContent = '⚠ Could not load plans data: ' + e.message;
-        tickersMeta.textContent = '⚠ Could not load ticker data: ' + e.message;
         document.getElementById('plans-results').innerHTML =
             '<div class="ke-empty">Data isn\'t available yet — check back soon.</div>';
     }
@@ -453,105 +437,7 @@ function showPlansForTicker(ticker) {
     renderPlansTable(allPlans);
 }
 
-let allBadges = [];
 let putTimingByTicker = {};
-let universeCountTotal = null;
-let tickersQuery = '';
-
-/** Re-filters the already-fetched universe badges by tickersQuery and
- *  re-renders — no refetch, this is a pure client-side view filter. */
-function applyTickersFilter() {
-    const q = tickersQuery.trim().toUpperCase();
-    const filtered = q ? allBadges.filter(b => b.ticker.toUpperCase().includes(q)) : allBadges;
-    // Same order as the Options tab: the Scanner's verdict first, then the best trade score (2026-12-19)
-    const sorted = filtered.slice().sort((a, b) =>
-        signalRank(scannerFor(a.ticker)) - signalRank(scannerFor(b.ticker))
-        || (b.strategyScore == null ? -1 : b.strategyScore) - (a.strategyScore == null ? -1 : a.strategyScore));
-    renderUniverseBadges(sorted, q);
-}
-
-function renderUniverseBadges(badges, query) {
-    const wrap = document.getElementById('universe-badges');
-    const title = document.getElementById('universe-title');
-    if (!allBadges.length) { wrap.innerHTML = ''; title.textContent = ''; return; }
-    const total = universeCountTotal != null ? universeCountTotal : allBadges.length;
-    title.textContent = query
-        ? '📡 Stocks and funds — ' + badges.length + ' of ' + total + ' match "' + escapeHtml(query) + '"'
-        : '📡 All the stocks and funds we follow — ' + total + ' · sorted by the Scanner\'s verdict, then trade score';
-    wrap.innerHTML = badges.length
-        ? badges.map(badgeHtml).join('')
-        : '<div class="ke-empty">No tickers match "' + escapeHtml(query) + '".</div>';
-}
-
-function badgeHtml(b) {
-    const biasCls = b.smcBias == null ? 'no-data'
-        : (b.smcBias === 'BULLISH' ? 'bull' : (b.smcBias === 'BEARISH' ? 'bear' : 'neutral'));
-
-    let moveHtml = '';
-    if (b.monthChangePct != null) {
-        const m = b.monthChangePct;
-        const cls = m >= 2 ? 'up' : (m <= -2 ? 'down' : 'flat');
-        const arrow = m >= 2 ? '↑ ' : (m <= -2 ? '↓ ' : '↔ ');
-        moveHtml = '<span class="uni-move ' + cls + '" title="1-month price change">' +
-            arrow + m.toFixed(1) + '%</span>';
-    }
-
-    let scoreHtml = '';
-    if (b.strategyScore != null) {
-        const cls = b.strategyScore >= 70 ? 's-high' : (b.strategyScore >= 50 ? 's-mid' : 's-low');
-        scoreHtml = '<span class="uni-strat-score ' + cls + '" title="Score of its latest weekly income trade idea">' +
-            Math.round(b.strategyScore) + '</span>';
-    }
-
-    const suggestionHtml = '<span class="uni-suggestion ' + escapeHtml(b.suggestionClass || 'noscan') +
-        '" title="' + escapeHtml(b.suggestionTooltip || '') + '">' + escapeHtml(b.suggestion || '—') + '</span>';
-
-    let row2 = '';
-    if (b.smcBias != null) {
-        let scoreBadge = '';
-        if (b.score != null) {
-            const cls = b.score >= 8 ? 'high' : (b.score >= 6 ? 'mid' : '');
-            scoreBadge = '<span class="uni-score ' + cls + '" title="Screener score">' + b.score + '</span>';
-        }
-        row2 += '<div class="uni-row2">' +
-            '<span class="uni-bias ' + escapeHtml(b.smcBias) + '">' + escapeHtml(b.smcBias) + '</span>' +
-            (b.price != null ? '<span>$' + b.price.toFixed(2) + '</span>' : '') +
-            (b.rrRatio != null && b.rrRatio > 0 ? '<span>' + b.rrRatio.toFixed(1) + 'R</span>' : '') +
-            scoreBadge +
-            '</div>';
-
-        const tags = [];
-        if (b.inFvgZone) tags.push('<span class="uni-tag fvg" title="FVG: price is in a gap left by a fast move — it often comes back to fill it">FVG</span>');
-        if (b.bosDetected) tags.push('<span class="uni-tag bos" title="BOS: price broke past its last swing high or low — the trend may be continuing">BOS</span>');
-        if (b.chochDetected) tags.push('<span class="uni-tag choch" title="CHoCH: the trend may be changing direction">CHoCH</span>');
-        if (b.highConviction) tags.push('<span class="uni-tag fire" title="A strong setup">🔥</span>');
-        if (tags.length) row2 += '<div class="uni-row2" style="margin-top:3px">' + tags.join('') + '</div>';
-    } else {
-        row2 = '<div class="uni-row2" style="margin-top:3px"><span class="uni-no-screener">no screener data yet</span></div>';
-    }
-
-    const pt = putTimingFor(b.ticker);
-    if (pt) row2 += '<div class="uni-row2" style="margin-top:4px">' + putTimingPill(pt.label, pt.why) +
-        (pt.weeklyOptions === false ? '<span class="uni-tag" title="No weekly options — monthly expiries only">📅 monthly</span>' : '') +
-        '</div>';
-    const sc = scannerPill(b.ticker);
-    if (sc) row2 += '<div class="uni-row2" style="margin-top:4px">' + sc.replace('sc-pill ', 'sc-pill sc-left ') + '</div>';
-
-    const optionsBtnHtml = '<button type="button" class="uni-options-btn" data-ticker="' +
-        escapeHtml(b.ticker) + '" title="See the trade ideas for ' + escapeHtml(b.ticker) +
-        '">📊</button>';
-
-    return '<div class="uni-badge ' + biasCls + '" title="' + escapeHtml(b.notes || b.ticker) + '">' +
-        '<div class="uni-row1">' +
-            '<span class="uni-ticker">' + escapeHtml(b.ticker) + '</span>' +
-            moveHtml + scoreHtml +
-            '<span class="uni-spacer"></span>' +
-            suggestionHtml +
-            optionsBtnHtml +
-        '</div>' +
-        row2 +
-        '</div>';
-}
 
 function renderPlansTable(allPlansForTab) {
     const wrap = document.getElementById('plans-results');

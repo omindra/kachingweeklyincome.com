@@ -749,3 +749,16 @@ a { color: var(--brand); }
 .sc-pill.stop  { color: #f87171; background: rgba(248, 113, 113, .10); border-color: rgba(248, 113, 113, .30); }
 .sc-pill.none  { color: var(--muted); background: rgba(148, 163, 184, .08); border-color: rgba(148, 163, 184, .25); }
 .sc-pill.sc-left { margin-left: 0; }
+/* Scanner: the ticker itself opens its trade ideas (2026-12-19) */
+.ke-ticker-link { color: inherit; font-weight: inherit; text-decoration: none; border-bottom: 1px dotted rgba(148,163,184,.6); }
+.ke-ticker-link:hover { color: var(--brand); text-decoration: none; border-bottom-color: currentColor; }
+
+/* ── Kaching: 📖 How to use tab (2026-12-19) ─────────────────────────── */
+.kg { max-width: 980px; }
+.kg .help-card { margin-bottom: 14px; }
+.kg-steps { margin: 6px 0 0 20px; padding: 0; line-height: 1.7; }
+.kg-steps li { margin: 4px 0; }
+.kg-tag { display: inline-block; padding: 0 6px; border-radius: 999px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
+.kg-tag.go    { color: #34d399; background: rgba(52,211,153,.12); }
+.kg-tag.watch { color: #fbbf24; background: rgba(251,191,36,.12); }
+.kg-tag.stop  { color: #f87171; background: rgba(248,113,113,.10); }

@@ -35,14 +35,14 @@
 </script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Kaching Weekly Options — Scanner, Plans &amp; Tickers | Kaching Weekly Income</title>
-<meta name="description" content="Kaching Weekly Options dashboard: which stocks look like good weekly put-selling candidates right now, the current active trade plans, and the ticker universe."/>
+<title>Kaching Weekly Options — Scanner, Trade Ideas &amp; How to Use | Kaching Weekly Income</title>
+<meta name="description" content="Kaching Weekly Options dashboard: which stocks look like good weekly put-selling candidates right now, the current trade ideas, and a step-by-step guide to using them."/>
 <meta name="keywords" content="Kaching Weekly Income, Kaching Weekly Options, weekly options income, weekly put selling, options scanner"/>
 <link rel="canonical" href="https://www.kachingweeklyincome.com/kaching.html"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Kaching Weekly Income"/>
-<meta property="og:title" content="Kaching Weekly Options — Scanner, Plans &amp; Tickers | Kaching Weekly Income"/>
-<meta property="og:description" content="Kaching Weekly Options dashboard: which stocks look like good weekly put-selling candidates right now, the current active trade plans, and the ticker universe."/>
+<meta property="og:title" content="Kaching Weekly Options — Scanner, Trade Ideas &amp; How to Use | Kaching Weekly Income"/>
+<meta property="og:description" content="Kaching Weekly Options dashboard: which stocks look like good weekly put-selling candidates right now, the current trade ideas, and a step-by-step guide to using them."/>
 <meta property="og:url" content="https://www.kachingweeklyincome.com/kaching.html"/>
 <script type="application/ld+json">
 {
@@ -99,7 +99,7 @@
     <div class="tabs">
         <button class="tab-btn active" data-tab="plans">📊 Options</button>
         <button class="tab-btn" data-tab="scanner">🔎 Scanner</button>
-        <button class="tab-btn" data-tab="tickers">📡 Tickers</button>
+        <button class="tab-btn" data-tab="guide">📖 How to use</button>
     </div>
 
     <!-- ── Options tab ──────────────────────────────────────────────── -->
@@ -129,18 +129,96 @@
         <div id="scanner-results"></div>
     </div>
 
-    <!-- ── Tickers tab (Kaching Universe) ─────────────────────────────── -->
-    <div class="tab-pane" id="pane-tickers">
-        <div class="pane-toolbar">
-            <div class="meta-line" id="tickers-meta">Loading…</div>
-            <label class="filter-box">
-                <span class="filter-icon" aria-hidden="true">🔍</span>
-                <input type="search" id="tickers-ticker-filter" class="ticker-filter" placeholder="Filter by ticker (e.g. BBY)" autocomplete="off" aria-label="Filter by ticker"/>
-            </label>
-        </div>
+    <!-- ── 📖 How to use tab (replaced the Tickers tab 2026-12-19) ─────────── -->
+    <div class="tab-pane" id="pane-guide">
+      <div class="kg">
+        <section class="help-card accent-blue">
+            <div class="help-card-head"><span class="help-icon">💰</span><h2>This page in 30 seconds</h2></div>
+            <p>Kaching = <strong>buy one insurance put</strong> (about 4 months out) and <strong>sell a weekly put</strong>
+                against it, again and again. The weekly put pays you; the insurance limits the loss if the stock drops.
+                This page finds the stocks and builds the trade for you.</p>
+            <ul class="help-list">
+                <li><strong>🔎 Scanner</strong> — <em>when</em>: is now a good time to sell puts on this stock?</li>
+                <li><strong>📊 Options</strong> — <em>what</em>: the ready-made trade (which insurance put, which weekly put,
+                    what it costs and earns). Sorted by the Scanner's verdict first, so the top idea is one the Scanner likes.</li>
+            </ul>
+        </section>
 
-        <div id="universe-title" class="page-desc" style="margin-bottom:8px;font-weight:600"></div>
-        <div class="universe-grid" id="universe-badges"></div>
+        <section class="help-card accent-green">
+            <div class="help-card-head"><span class="help-icon">🧭</span><h2>Your weekly routine</h2></div>
+            <ol class="kg-steps">
+                <li><strong>Open 🔎 Scanner.</strong> Look for <span class="kg-tag go">KACHING PUT</span> with a
+                    <strong>🟢 Ready</strong> Put timing. Skip anything with earnings in the next week.</li>
+                <li><strong>Click the ticker</strong> (or "Options →") to see its trade idea on the 📊 Options tab.</li>
+                <li><strong>Read "Why this idea"</strong> — the insurance put, the weekly put, the cost, and any ⚠️ warnings
+                    (weak stock, earnings, Fed / CPI / jobs reports that week).</li>
+                <li><strong>Check your broker's option chain.</strong> Make sure the strikes and dates exist, and look at the
+                    bid and ask. Use limit orders near the middle.</li>
+                <li><strong>Size it:</strong> worst case ≤ 3% of your account (the card shows max loss per contract).</li>
+                <li><strong>Place it:</strong> buy the insurance put, sell the weekly put. Write both in your
+                    <a href="./help.html#log">trade tracker</a>.</li>
+                <li><strong>During the week:</strong> 80% of the premium kept → buy it back early. Stock jumped early in the
+                    week → double dip. Weekly put in trouble by Wednesday → roll it.</li>
+                <li><strong>Friday:</strong> let it expire, or roll late in the day. Then sell next week's.</li>
+            </ol>
+        </section>
+
+        <section class="help-card accent-amber">
+            <div class="help-card-head"><span class="help-icon">🔎</span><h2>Reading the Scanner</h2></div>
+            <p>Each stock gets a <strong>score out of 100</strong> from the columns below, plus or minus Put timing.</p>
+            <div style="overflow-x:auto">
+            <table class="glossary-table">
+                <thead><tr><th>Column</th><th>What it means</th><th>Points</th></tr></thead>
+                <tbody>
+                <tr><td>Signal</td><td><span class="kg-tag go">KACHING PUT</span> score 70+ and a good time ·
+                    <span class="kg-tag watch">WATCH</span> 55+, or a stock not ready yet · <span class="kg-tag stop">WAIT</span>
+                    not now · <span class="kg-tag stop">FALLING KNIFE</span> still dropping hard · <span class="kg-tag stop">TOO EXTENDED</span>
+                    ran up too far</td><td>—</td></tr>
+                <tr><td>Put timing</td><td>🟢 Ready (pulled back and steadied — the best time) · ⚪ Neutral · 🔵 Extended (near
+                    its high — buy insurance, don't sell puts) · 🟠 Falling (wait) · 🔴 Broken (wait for a base)</td><td>+15 to −25</td></tr>
+                <tr><td>Laggard</td><td>Did worse than the market over the past year — a lagging stock that stops falling is a good start</td><td>20</td></tr>
+                <tr><td>RSI</td><td>0–100 gauge. ✓ = turning up from low levels</td><td>20</td></tr>
+                <tr><td>MACD</td><td>✓ = the push is turning up</td><td>20</td></tr>
+                <tr><td>Trend</td><td>Above its 50-day and 200-day averages</td><td>15</td></tr>
+                <tr><td>RS vs SPY</td><td>Doing better than the S&amp;P 500 lately</td><td>10</td></tr>
+                <tr><td>IV Rank</td><td>How pricey its options are vs its own past year — higher pays sellers more</td><td>10</td></tr>
+                <tr><td>Liquidity</td><td>How easy its options are to trade (tight bid/ask, enough contracts)</td><td>5</td></tr>
+                <tr><td>Earnings</td><td>Days to the next report. Within a week = sit out (no weekly put through earnings)</td><td>—</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="help-card accent-blue">
+            <div class="help-card-head"><span class="help-icon">📊</span><h2>Reading a trade idea</h2></div>
+            <ul class="help-list">
+                <li><strong>Top of the card:</strong> the ticker, <strong>Screener: bullish / bearish</strong> (our chart
+                    read — not a trade direction), the Put timing label, and <strong>🔎 Scanner</strong> verdict and score.</li>
+                <li><strong>▲ BUY PUT</strong> = the insurance (strike, date, price). <strong>▼ SELL PUT</strong> = this
+                    week's put (what it pays you).</li>
+                <li><strong>Why this idea</strong> — one line each: 🛡 insurance · 💵 weekly put · 🧮 cost and how many weeks
+                    of puts it covers · 📊 option prices · 📅 earnings · ⚠️ warnings.</li>
+                <li><strong>Max profit / Max loss</strong> — per contract. Max loss is the worst case if the stock collapses
+                    (strike gap − weekly premium).</li>
+                <li><strong>Break-even</strong>, <strong>ROR</strong> (return on risk), <strong>IV rank</strong>,
+                    <strong>Net Δ / Net Θ</strong> — see the <a href="./help.html#glossary">glossary</a>.</li>
+                <li><strong>Score</strong> — how good the trade's numbers are (premium vs cost, risk, liquidity). The
+                    Scanner score is about timing; this one is about the trade.</li>
+            </ul>
+        </section>
+
+        <section class="help-card accent-orange">
+            <div class="help-card-head"><span class="help-icon">⚠️</span><h2>Before you trade</h2></div>
+            <ul class="help-list">
+                <li>Prices are delayed about 15 minutes and can change during the day — 🟢 Ready in the morning can be
+                    🟠 Falling by the close.</li>
+                <li>"Last" prices on long-dated puts can be old trades. Trust the bid and ask.</li>
+                <li>Nothing here is traded for you, and it isn't advice — it's a learning tool.</li>
+                <li>More: <a href="./help.html#rules">rules we follow</a> · <a href="./help.html#tips">tips</a> ·
+                    <a href="./help.html#log">trade tracker + blank PDF</a>.</li>
+            </ul>
+        </section>
+      </div>
     </div>
 
     <!-- Hidden until the initial data load settles — otherwise it flashes
