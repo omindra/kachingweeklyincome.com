@@ -549,19 +549,16 @@ function renderTickerCard(ticker, plans) {
     const tone = first.direction === 'BUY' ? 'buy' : first.direction === 'SHORT' ? 'short' : '';
     return `<div class="kc-card ${tone}">
         <div class="kc-card-head">
-            <div>
-                <span style="font-size:20px;font-weight:900;color:var(--text);
-                             font-family:var(--font-mono);letter-spacing:1px">${escapeHtml(ticker)}</span>
-                ${first.direction ? `<span title="The stock screener's overall read of the chart — not a trade direction. Every Kaching idea sells puts."
-                             style="font-size:11px;color:${dirColor};font-weight:700;
-                             margin-left:12px;font-family:var(--font-mono);
-                             padding:2px 8px;background:${dirColor}22;
-                             border-radius:var(--r)">${escapeHtml(screenerLabel(first.direction))}</span>` : ''}
-                ${pt ? putTimingPill(pt.label, pt.why, 'pt-card') : ''}
-                ${scannerPill(ticker)}
+            <div class="kc-head-top">
+                <span class="kc-tk">${escapeHtml(ticker)}</span>
+                <span class="kc-px">${price}</span>
             </div>
-            <div style="font-size:18px;font-weight:700;color:var(--text);
-                        font-family:var(--font-mono)">${price}</div>
+            <div class="kc-pills">
+                ${first.direction ? `<span class="kc-pill" title="The stock screener's overall read of the chart — not a trade direction. Every Kaching idea sells puts."
+                    style="color:${dirColor};background:${dirColor}22;border-color:${dirColor}55">${escapeHtml(screenerLabel(first.direction))}</span>` : ''}
+                ${pt ? putTimingPill(pt.label, pt.why, 'kc-pill') : ''}
+                ${scannerPill(ticker).replace('sc-pill ', 'sc-pill kc-pill ')}
+            </div>
         </div>
         ${body}
     </div>`;
