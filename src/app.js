@@ -598,6 +598,11 @@ function fmtExp(exp) {
     return `${y}-${EXP_MONTHS[m - 1] || m}-${d}`;
 }
 
+/** The screener's direction as a read of the chart, so it isn't mistaken for "short this stock". */
+function screenerLabel(direction) {
+    return direction === 'BUY' ? 'Screener: bullish' : direction === 'SHORT' ? 'Screener: bearish' : 'Screener: neutral';
+}
+
 function renderTickerCard(ticker, plans) {
     const first = plans[0];
     const dirColor = first.direction === 'BUY'   ? '#34d399'
@@ -616,10 +621,11 @@ function renderTickerCard(ticker, plans) {
             <div>
                 <span style="font-size:20px;font-weight:900;color:var(--text);
                              font-family:var(--font-mono);letter-spacing:1px">${escapeHtml(ticker)}</span>
-                ${first.direction ? `<span style="font-size:11px;color:${dirColor};font-weight:700;
+                ${first.direction ? `<span title="The stock screener's overall read of the chart — not a trade direction. Every Kaching idea sells puts."
+                             style="font-size:11px;color:${dirColor};font-weight:700;
                              margin-left:12px;font-family:var(--font-mono);
                              padding:2px 8px;background:${dirColor}22;
-                             border-radius:var(--r)">${escapeHtml(first.direction)}</span>` : ''}
+                             border-radius:var(--r)">${escapeHtml(screenerLabel(first.direction))}</span>` : ''}
                 ${pt ? putTimingPill(pt.label, pt.why, 'pt-card') : ''}
             </div>
             <div style="font-size:18px;font-weight:700;color:var(--text);

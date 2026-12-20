@@ -72,15 +72,19 @@
     <div class="help-intro">
         <div class="help-intro-title">📘 How it works</div>
         <p>Plain words, no trading background needed: the weekly income idea behind the Kaching page,
-            the two trend methods behind the Best page, and what every word on the site means.</p>
+            the rules and tips we follow, the two trend methods and every list on the Best page,
+            and what every word on the site means.</p>
     </div>
 
     <nav class="help-jumpnav">
         <a href="#what-is">What is it</a>
         <a href="#numbers">The numbers</a>
         <a href="#week-to-week">Week to week</a>
+        <a href="#rules">Rules we follow</a>
+        <a href="#tips">Tips</a>
         <a href="#weinstein">Stan Weinstein</a>
         <a href="#koteshwar">Brad Koteshwar</a>
+        <a href="#best">Best page</a>
         <a href="#glossary">Glossary</a>
     </nav>
 
@@ -116,16 +120,28 @@
             <h2>The numbers we use</h2>
         </div>
         <ul class="help-list">
-            <li><strong>Insurance put: 90 to 150 days long</strong> (we aim for about 120),
-                with about a <strong>1-in-4 chance</strong> of being worth something at the end
-                <strong>(delta 25)</strong>. Lower delta = cheaper, but less protection.
-                Higher delta = more protection, but it costs more.</li>
+            <li><strong>Insurance put: about 120 days long</strong> (anything from 90 to 150 is fine), and it must
+                <strong>end after the company's next earnings report</strong> — so the report can never catch you
+                without protection.</li>
+            <li><strong>How much insurance:</strong> normally about a <strong>1-in-4 chance</strong> of being worth
+                something at the end <strong>(delta 25)</strong>. When the market is calm and confident, option prices
+                are high, and the stock keeps holding up, buy more protection — <strong>delta 35 to 40</strong> — because
+                the weekly puts pay much more then. When fear comes back (VIX rising, or small-cap stocks falling), go
+                back to delta 25.</li>
             <li><strong>Weekly put: 5 to 12 days long</strong>, sold at about <strong>today's price</strong>
-                — about a 1-in-2 chance of being worth something at the end <strong>(delta 50)</strong>.
-                When the stock looks strong we can go a little closer (more money, more risk). When it
-                looks weak we go a little further away, a lower delta (less money, less risk).</li>
-            <li><strong>Size:</strong> keep each trade small — about 3 to 5% of your account — so
-                one bad trade can't hurt the whole account.</li>
+                — about a 1-in-2 chance of being worth something at the end <strong>(delta 50)</strong> when the trend
+                is strong; a little lower (delta 40) when it's flat, and lower again (delta 35) when it's weak.</li>
+            <li><strong>Is it worth it?</strong> The weekly put should pay at least <strong>½% of the stock
+                price</strong> — the goal is ½ to 1% a week. A $50 stock should pay at least about $0.25 a week.
+                Less than that isn't worth the risk, so we don't show it.</li>
+            <li><strong>Stock price:</strong> $20 or more — cheaper stocks pay too little. The book stays away from
+                stocks over $400 because very expensive stocks can run away from the insurance put. Our list is tighter
+                still (around $120 and under), apart from a few we keep on purpose.</li>
+            <li><strong>Size:</strong> your worst case for one trade should be no more than <strong>3% of your
+                account</strong> (5% at most). Worst case = the gap between the two strikes, minus what the weekly
+                put paid, × 100 per contract.
+                <em>Example:</em> a $50 stock, weekly $50 put sold for $0.50, insurance at $45. Worst case = ($5 − $0.50)
+                × 100 = <strong>$450 a contract</strong>. On a $30,000 account, 3% is $900 — so <strong>2 contracts</strong>.</li>
         </ul>
     </section>
 
@@ -148,6 +164,73 @@
                 wait all week for the last few cents. Buy it back cheap and sell a new one right away —
                 two payments in one week. We call this <strong>ready to double dip</strong>. A simple check:
                 when the weekly put's delta drops below the insurance put's delta.</li>
+        </ul>
+    </section>
+
+    <section class="help-card accent-blue" id="rules">
+        <div class="help-card-head">
+            <span class="help-icon">📏</span>
+            <h2>Rules we follow</h2>
+        </div>
+        <p>Most of these come from the book; our app watches for them and sends an alert when one applies.</p>
+        <ul class="help-list">
+            <li><strong>Never hold a weekly put through earnings.</strong> If the company reports before your weekly put
+                ends, skip that week. Come back 2 to 3 days after the report, once the big buying or selling is over.</li>
+            <li><strong>Take the profit early.</strong> When you've already kept <strong>80%</strong> of what the weekly
+                put paid, buy it back — the last few cents aren't worth a whole week of risk. When markets are wild
+                (VIX 25 or higher, or spiking), take it at about <strong>50%</strong>.</li>
+            <li><strong>Double dip — which week?</strong> If the stock jumps early in the week (Monday or Tuesday), sell
+                a new put for the <em>same</em> week. From Wednesday on, sell <em>next</em> week's put for the extra time.</li>
+            <li><strong>Weekly put in trouble mid-week?</strong> If by Wednesday the stock is below your weekly put's
+                price and you haven't been assigned, roll it then — buy it back and sell next week's. On a quiet dip
+                (light trading, no news), sell next week's 1 or 2 strikes lower.</li>
+            <li><strong>Roll late on Friday.</strong> Early on Friday, a put still carries a little extra price; in the
+                last 2 hours it mostly melts away, so rolling then costs less.</li>
+            <li><strong>Refresh the insurance.</strong> If the stock rises and your insurance put falls under delta 25,
+                sell it and buy a new one at about delta 25, ~120 days out.</li>
+            <li><strong>Close the insurance a month early.</strong> About 30 days before it ends, an option starts losing
+                value fast — sell it then and buy the next one.</li>
+            <li><strong>Get out when the stock breaks down.</strong> A new 30-day low on heavy selling means the stock
+                has lost its edge — close both options instead of rolling again.</li>
+            <li><strong>Let a rocket cool off.</strong> If the stock shoots up (15% or more in a week), the insurance put
+                falls far behind. Sell the insurance, keep the weekly money, wait a week or so, then set the trade up again.</li>
+            <li><strong>Sit out the big days.</strong> Around a Fed rate decision or a big report (inflation, jobs), it's
+                fine to skip a week or trade smaller. Our plans show a ⚠️ when one falls before the weekly put ends.</li>
+            <li><strong>Spread it out.</strong> Don't hold several trades in the same industry — if that industry has a
+                bad week, they all fall together.</li>
+            <li><strong>Keep a journal.</strong> Write down each trade, the next earnings date, what each week paid or
+                cost, and why you did it. It's how you learn what works for you.</li>
+        </ul>
+    </section>
+
+    <section class="help-card accent-orange" id="tips">
+        <div class="help-card-head">
+            <span class="help-icon">💡</span>
+            <h2>Tips — things we learned the hard way</h2>
+        </div>
+        <ul class="help-list">
+            <li><strong>Check the real chain before you trade.</strong> Our prices are delayed about 15 minutes and come
+                from one data source. Open your broker's option chain and make sure the strike and date exist and the
+                price is close.</li>
+            <li><strong>Look at the bid and the ask, not just one price.</strong> On long-dated puts the gap can be huge
+                (for example, nobody bidding and sellers asking $4). The "last" price may be an old trade you can't get
+                today. Use a <strong>limit order</strong> near the middle — never just pay the ask.</li>
+            <li><strong>Far-out months have fewer strikes.</strong> A weekly may list every $1, but a put 4 months out may
+                only come in $5 steps ($60, $65…). A plan should only use strikes that really exist.</li>
+            <li><strong>A stock can change state during the day.</strong> 🟢 Ready in the morning can be 🟠 Falling by the
+                close. Check the label and the time it was updated before you act.</li>
+            <li><strong>"Screener: bearish" is not a trade.</strong> It's our stock screener's read of the chart. Every
+                Kaching idea sells puts — a bearish read is a reason to be careful or wait.</li>
+            <li><strong>Watch small caps, not just the VIX.</strong> The VIX follows the big S&amp;P 500 companies. Small
+                companies can fall while the VIX stays calm — so we check both.</li>
+            <li><strong>Funds (ETFs) have no earnings</strong>, so the earnings rule doesn't apply — but most pay too
+                little for this method. A few, like gold, can work.</li>
+            <li><strong>Some stocks only have monthly options.</strong> No weekly puts to sell — they're hidden or offered
+                with the next monthly instead.</li>
+            <li><strong>The book's own "avoid" list:</strong> very popular giants that funds must trim when they run up
+                (it names Apple), and companies with unclear accounting (it avoids Chinese stocks). Your choice — but know why.</li>
+            <li><strong>Assignment isn't a disaster.</strong> If shares are put to you, sell them and sell the insurance
+                put — your loss is still limited to the gap between the strikes, minus what you were paid.</li>
         </ul>
     </section>
 
@@ -224,6 +307,54 @@
         </p>
     </section>
 
+    <section class="help-card accent-blue" id="best">
+        <div class="help-card-head">
+            <span class="help-icon">🏆</span>
+            <h2>The Best by category page</h2>
+        </div>
+        <p>
+            Every list we run, on one page. Each list shows its <strong>top 3 to look at buying</strong> (left) and its
+            <strong>top 3 to avoid</strong> (right) — or a watch list where noted. Click a row to see why it's there.
+        </p>
+        <p><strong>First, the market check</strong> at the top:</p>
+        <ul class="help-list">
+            <li><strong>Small caps up / down / mixed</strong> — the trend of small-company stocks (IWM). Most stocks
+                follow it more than the S&amp;P 500.</li>
+            <li><strong>S&amp;P 500 rising / falling</strong>, and the <strong>VIX</strong> (the market's fear gauge).</li>
+            <li>When the market is falling, buying goes against it — buy small or wait for the chart to turn up.
+                The "avoid" sides and puts go with it.</li>
+        </ul>
+        <p><strong>The lists:</strong></p>
+        <ul class="help-list">
+            <li><strong>🏛 Long term</strong> — Stage 2 stocks (see Stan Weinstein above) that also have strong business numbers.</li>
+            <li><strong>📈 Stan Weinstein</strong> — Stage 2 breakouts and pullbacks to buy; stocks sliding into Stage 4 to avoid.</li>
+            <li><strong>🚀 Koteshwar</strong> — breakouts after a big run and a quiet rest (see above). The right side is a
+                👀 watch list of setups close to their buy point, not stocks to sell.</li>
+            <li><strong>⚡ Short term</strong> — our screener's best short-term setups, up vs down.</li>
+            <li><strong>📉 Oversold growth</strong> — good growing companies that fell too far and are starting to bounce.
+                Ones still dropping hard are left out.</li>
+            <li><strong>🔥 Overbought</strong> and <strong>🫧 Bubble</strong> — stocks that rose too far, too fast and are
+                starting to weaken. Avoid lists.</li>
+            <li><strong>💎 Value</strong> — cheap stocks that have stopped falling (resting or starting to rise).</li>
+            <li><strong>🆕 IPOs</strong> — companies that went public in the last 5 years with good numbers and a setup to buy.</li>
+            <li><strong>🩳 High short float</strong> — many traders are betting against these (20%+ of shares sold short).
+                If the price turns up, they may have to buy back fast (a "squeeze").</li>
+            <li><strong>🚀 Rocket / 🎯 Pullback</strong> — fresh breakouts and dips to buy from the last few days.</li>
+            <li><strong>🐢 Laggard short</strong> — weak companies falling behind the market. Avoid list.</li>
+            <li><strong>📈 Buy options</strong> — call ideas (if you think it goes up) vs put ideas (if you think it goes down).</li>
+            <li><strong>💰 Sell options</strong> — ways to collect money: a cash-secured put (get paid to wait for a lower
+                buy price) vs a covered call (on shares you already own).</li>
+            <li><strong>🎰 10x lottery</strong> — cheap, very risky option bets that could pay many times over but usually
+                expire worthless. Only money you can afford to lose.</li>
+        </ul>
+        <p><strong>Tips for this page:</strong></p>
+        <ul class="help-list">
+            <li>A stock on two lists (say Stan Weinstein <em>and</em> Long term) is a stronger idea than one on a single list.</li>
+            <li>Trust the market check — a great stock in a falling market often falls too.</li>
+            <li>Every pick is a starting point. Look at the chart, the next earnings date and your own risk before doing anything.</li>
+        </ul>
+    </section>
+
     <section class="help-card accent-brand" id="glossary">
         <div class="help-card-head">
             <span class="help-icon">📖</span>
@@ -272,6 +403,14 @@
                 <tr><td><span class="pt-pill falling" style="cursor:default">🟠 Pulling back (uptrend intact)</span></td><td>Falling, but still above its 50 and 200-day averages — wait for it to steady; it may soon be Ready. (score −15)</td></tr>
                 <tr><td><span class="pt-pill falling" style="cursor:default">🟠 Falling</span></td><td>Falling and below its 50-day average — wait for it to steady. (score −15)</td></tr>
                 <tr><td><span class="pt-pill broken" style="cursor:default">🔴 Broken</span></td><td>Below its long-term averages — wait for it to stop falling and rest. (score −25)</td></tr>
+                <tr><td>Bid · Ask</td><td>Bid = the most a buyer will pay right now. Ask = the least a seller will take. You buy near the ask and sell near the bid; the middle is the fair price.</td></tr>
+                <tr><td>Limit order</td><td>An order with your own price — it only fills at that price or better. Use it for options instead of a market order.</td></tr>
+                <tr><td>Earnings</td><td>The company's quarterly report. Stocks can jump or drop a lot on that day, so we never hold a weekly put through it.</td></tr>
+                <tr><td>Risk-on · Risk-off</td><td>Risk-on: investors are confident and buying. Risk-off: fear is rising (VIX going up, small caps falling) and people are selling.</td></tr>
+                <tr><td>VIX</td><td>The market's "fear gauge", built from S&amp;P 500 option prices. Low = calm, high = scared.</td></tr>
+                <tr><td>IWM · Small caps</td><td>IWM is a fund that holds about 2,000 smaller US companies. Its trend shows how most stocks are doing.</td></tr>
+                <tr><td>Short float</td><td>How much of a company's tradable shares are sold short (bets that the price falls).</td></tr>
+                <tr><td>Sector</td><td>The industry a company is in (technology, banks, energy…). Stocks in one sector often move together.</td></tr>
             </tbody>
         </table>
     </section>
