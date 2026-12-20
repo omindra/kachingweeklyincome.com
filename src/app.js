@@ -605,12 +605,18 @@ function renderPlanCard(p, rank) {
         const arrow  = action === 'BUY' ? '▲' : '▼';
         const aColor = action === 'BUY' ? '#34d399' : '#f87171';
         const rightFull = right === 'P' ? 'PUT' : right === 'C' ? 'CALL' : (right || '');
-        legs += `<div>
+        // What each leg is for (2026-12-19): the bought put is the insurance, the sold put the weekly income
+        const role = right !== 'P' ? ''
+            : action === 'BUY'
+                ? `<span class="kc-role" title="${escapeHtml(windowInfo.tooltip)}">🛡 ${escapeHtml(windowInfo.label)}</span>`
+                : '<span class="kc-role" title="The put you sell each week — it pays you">💵 Weekly income</span>';
+        legs += `<div class="kc-leg">
             <span style="color:${aColor};font-weight:700">${arrow} ${action}</span>
             ${rightFull}
-            <span style="color:var(--text);font-weight:700">$${strike != null ? strike.toFixed(0) : '?'}</span>
+            <span style="color:var(--text);font-weight:700">$${strike != null ? (strike % 1 ? strike.toFixed(2) : strike.toFixed(0)) : '?'}</span>
             <span style="color:var(--muted)">${fmtExp(exp)}
             ${premium != null ? ' @ $' + premium.toFixed(2) : ''}</span>
+            ${role}
         </div>`;
     }
 
@@ -641,11 +647,6 @@ function renderPlanCard(p, rank) {
             <div style="font-size:13px;font-weight:700;color:var(--text);
                         font-family:var(--font-mono)">
                 ${medal} ${STRATEGY_NAMES[p.strategy] || p.strategy || 'KaChing Spread'}
-                <span style="color:var(--muted);font-weight:400;font-size:10px;
-                             margin-left:6px">
-                    <span title="${escapeHtml(windowInfo.tooltip)}"
-                        style="border-bottom:1px dotted var(--muted);cursor:help;font-family:var(--font-ui)">🛡 ${escapeHtml(windowInfo.label)}</span>
-                </span>
             </div>
             <div style="font-family:var(--font-mono);font-size:14px;
                         font-weight:700;color:${scoreColor}" title="How good this trade idea looks, out of 100.">

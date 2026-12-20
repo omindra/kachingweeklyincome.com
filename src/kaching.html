@@ -209,51 +209,82 @@
         <section class="help-card accent-green" id="log">
             <div class="help-card-head">
                 <span class="help-icon">📒</span>
-                <h2>How to log it — a sample trade tracker</h2>
+                <h2>How to log it — a sample trade log</h2>
             </div>
             <p>
-                Keep one sheet per stock: the insurance put at the top, then one row for every weekly put you sell,
-                with a running total. This is a <strong>made-up example</strong> (stock XYZ, 2 contracts) to show the
+                Keep one log per stock: the insurance put at the top, then one entry for every weekly put you sell,
+                with a running total and a short note. This is a <strong>made-up example</strong> (stock XYZ, 2 contracts) to show the
                 layout — not a real trade. Amounts are for both contracts.
             </p>
-            <div class="kt-wrap">
-                <table class="kt">
-                    <tr class="kt-title"><td colspan="10">Kaching Trade Tracker</td></tr>
-                    <tr class="kt-info"><td colspan="3">TICKER <b>XYZ</b></td><td colspan="2">CONTRACTS <b>2</b></td>
-                        <td colspan="3">NEXT EARNINGS <b>2026-Feb-11</b></td><td colspan="2">WORST CASE <b>$880</b> (2 × $440)</td></tr>
-                    <tr class="kt-section"><td colspan="10">Long puts — the insurance</td></tr>
-                    <tr class="kt-cols"><th>Date<br>bought</th><th>Expires</th><th>Stock<br>price</th><th>Strike</th><th>Premium<br>paid</th><th class="kt-exit">Exit<br>premium</th><th>Profit<br>(loss)</th><th>Running<br>profit (loss)</th><th>%</th><th>What I did and why</th></tr>
-                    <tr><td>2026-Jan-05</td><td>2026-May-15</td><td>$50.00</td><td>$45</td><td>$2.00</td><td class="kt-exit">$0.90</td>
-                        <td class="dn">−$220</td><td>−$220</td><td class="dn">−25.0%</td>
-                        <td class="kt-note">Bought once for the whole trade. Sold when the trade ended (after week 7).</td></tr>
-                    <tr class="kt-section"><td colspan="10">Sold puts — the weekly income</td></tr>
-                    <tr class="kt-cols"><th>Date<br>sold</th><th>Expires</th><th>Stock<br>price</th><th>Strike</th><th>Premium<br>earned</th><th class="kt-exit">Exit<br>premium</th><th>Profit<br>(loss)</th><th>Running<br>profit (loss)</th><th>%</th><th>What I did and why</th></tr>
-                    <tr><td>2026-Jan-05</td><td>2026-Jan-09</td><td>$50.00</td><td>$50</td><td>$0.60</td><td class="kt-exit">$0.00</td><td class="up">+$120</td><td>+$120</td><td class="up">+13.6%</td><td class="kt-note">Expired worthless — kept it all</td></tr>
-                    <tr><td>2026-Jan-12</td><td>2026-Jan-16</td><td>$51.20</td><td>$51</td><td>$0.55</td><td class="kt-exit">$0.10</td><td class="up">+$90</td><td>+$210</td><td class="up">+10.2%</td><td class="kt-note">Stock jumped to $54 on Tuesday — bought back cheap…</td></tr>
-                    <tr><td>2026-Jan-13</td><td>2026-Jan-16</td><td>$54.00</td><td>$54</td><td>$0.40</td><td class="kt-exit">$0.00</td><td class="up">+$80</td><td>+$290</td><td class="up">+9.1%</td><td class="kt-note">…and sold the same week again (double dip). Expired</td></tr>
-                    <tr><td>2026-Jan-20</td><td>2026-Jan-23</td><td>$53.80</td><td>$54</td><td>$0.60</td><td class="kt-exit">$1.95</td><td class="dn">−$270</td><td>+$20</td><td class="dn">−30.7%</td><td class="kt-note">Fell to $52.10 — bought back late Friday and rolled</td></tr>
-                    <tr><td>2026-Jan-26</td><td>2026-Jan-30</td><td>$52.10</td><td>$52</td><td>$1.20</td><td class="kt-exit">$0.00</td><td class="up">+$240</td><td>+$260</td><td class="up">+27.3%</td><td class="kt-note">Bigger premium after the dip paid back last week</td></tr>
-                    <tr><td>2026-Feb-02</td><td>2026-Feb-06</td><td>$53.00</td><td>$53</td><td>$0.55</td><td class="kt-exit">$0.10</td><td class="up">+$90</td><td>+$350</td><td class="up">+10.2%</td><td class="kt-note">80% kept by Wednesday — bought back early</td></tr>
-                    <tr class="kt-skip"><td>2026-Feb-09</td><td>—</td><td>$53.40</td><td>—</td><td>—</td><td class="kt-exit">—</td><td>$0</td><td>+$350</td><td>—</td><td class="kt-note">Earnings on Feb 11 — sat this week out.</td></tr>
-                    <tr><td>2026-Feb-17</td><td>2026-Feb-20</td><td>$55.40</td><td>$55</td><td>$0.70</td><td class="kt-exit">$0.00</td><td class="up">+$140</td><td>+$490</td><td class="up">+15.9%</td><td class="kt-note">Two days after earnings — expired</td></tr>
-                    <tr class="kt-total"><td colspan="6" style="text-align:left;font-family:var(--font-ui)">Total — weekly puts +$490 · insurance −$220</td>
-                        <td class="up">+$270</td><td></td><td class="up">+30.7%</td><td class="kt-note" style="color:#cbd5e1;font-weight:600;font-size:12px">7 weeks, 2 contracts</td></tr>
-                </table>
+            <div class="tlog">
+                <div class="tlog-head">
+                    <div>
+                        <div class="tlog-kicker">📒 Trade log · sample</div>
+                        <div class="tlog-title">XYZ — weekly put income</div>
+                        <div class="tlog-meta">2 contracts · opened 2026-Jan-05 · closed 2026-Feb-20 · next earnings 2026-Feb-11 ·
+                            worst case $880 (2 × $440)</div>
+                    </div>
+                    <div class="tlog-stamp">Closed<b>+$270</b></div>
+                </div>
+                <div class="tlog-kpis">
+                    <div><span>Weekly puts collected</span><b class="up">+$490</b></div>
+                    <div><span>Insurance cost</span><b class="dn">−$220</b><em>paid $400 · sold for $180</em></div>
+                    <div><span>Net result</span><b class="up">+$270</b></div>
+                    <div><span>Return on worst case</span><b class="up">+30.7%</b><em>of $880 at risk</em></div>
+                    <div><span>Weeks</span><b>7</b><em>5 up · 1 down · 1 sat out</em></div>
+                </div>
+
+                <div class="tlog-sec">🛡 Insurance — the long put</div>
+                <div class="tlog-scroll"><table class="tlog-table">
+                    <thead><tr><th>Bought</th><th>Expires</th><th>Stock</th><th>Strike</th><th>Paid</th><th>Sold for</th><th>Result</th><th>Note</th></tr></thead>
+                    <tbody><tr class="dn"><td>2026-Jan-05</td><td>2026-May-15</td><td>$50.00</td><td>$45</td><td>$2.00</td><td>$0.90</td>
+                        <td class="res">−$220</td><td class="note">Bought once for the whole trade; sold when the trade ended.</td></tr></tbody>
+                </table></div>
+
+                <div class="tlog-sec">💵 Weekly puts sold — one entry per week</div>
+                <div class="tlog-scroll"><table class="tlog-table">
+                    <thead><tr><th>Week</th><th>Sold → expires</th><th>Stock</th><th>Strike</th><th>Sold for</th><th>Bought back</th>
+                        <th>Result</th><th>Running total</th><th>Note</th></tr></thead>
+                    <tbody>
+                    <tr class="up"><td class="wk">Wk 1</td><td>Jan-05 → Jan-09</td><td>$50.00</td><td>$50</td><td>$0.60</td><td>—</td>
+                        <td class="res">+$120</td><td class="run">+$120<span class="tlog-bar"><i style="width:24%"></i></span></td><td class="note">Expired worthless — kept it all.</td></tr>
+                    <tr class="up"><td class="wk">Wk 2</td><td>Jan-12 → Jan-16</td><td>$51.20</td><td>$51</td><td>$0.55</td><td>$0.10</td>
+                        <td class="res">+$90</td><td class="run">+$210<span class="tlog-bar"><i style="width:43%"></i></span></td><td class="note">Jumped to $54 on Tuesday — bought back cheap…</td></tr>
+                    <tr class="up"><td class="wk">Wk 2b</td><td>Jan-13 → Jan-16</td><td>$54.00</td><td>$54</td><td>$0.40</td><td>—</td>
+                        <td class="res">+$80</td><td class="run">+$290<span class="tlog-bar"><i style="width:59%"></i></span></td><td class="note">…and sold the same week again (double dip). Expired.</td></tr>
+                    <tr class="dn"><td class="wk">Wk 3</td><td>Jan-20 → Jan-23</td><td>$53.80</td><td>$54</td><td>$0.60</td><td>$1.95</td>
+                        <td class="res">−$270</td><td class="run">+$20<span class="tlog-bar"><i style="width:4%"></i></span></td><td class="note">Fell to $52.10 — bought back late Friday and rolled.</td></tr>
+                    <tr class="up"><td class="wk">Wk 4</td><td>Jan-26 → Jan-30</td><td>$52.10</td><td>$52</td><td>$1.20</td><td>—</td>
+                        <td class="res">+$240</td><td class="run">+$260<span class="tlog-bar"><i style="width:53%"></i></span></td><td class="note">Bigger premium after the dip paid back last week.</td></tr>
+                    <tr class="up"><td class="wk">Wk 5</td><td>Feb-02 → Feb-06</td><td>$53.00</td><td>$53</td><td>$0.55</td><td>$0.10</td>
+                        <td class="res">+$90</td><td class="run">+$350<span class="tlog-bar"><i style="width:71%"></i></span></td><td class="note">80% kept by Wednesday — bought back early.</td></tr>
+                    <tr class="skip"><td class="wk">Wk 6</td><td>Feb-09 → —</td><td>$53.40</td><td>—</td><td>—</td><td>—</td>
+                        <td class="res">$0</td><td class="run">+$350<span class="tlog-bar"><i style="width:71%"></i></span></td><td class="note">Earnings on Feb 11 — sat this week out.</td></tr>
+                    <tr class="up"><td class="wk">Wk 7</td><td>Feb-17 → Feb-20</td><td>$55.40</td><td>$55</td><td>$0.70</td><td>—</td>
+                        <td class="res">+$140</td><td class="run">+$490<span class="tlog-bar"><i style="width:100%"></i></span></td><td class="note">Two days after earnings — expired.</td></tr>
+                    </tbody>
+                </table></div>
+
+                <div class="tlog-foot">
+                    <span>Weekly puts <b class="up">+$490</b> · insurance <b class="dn">−$220</b></span>
+                    <span>Net <b class="up">+$270</b> in 7 weeks</span>
+                </div>
             </div>
             <p style="margin:6px 0 12px">
                 <a class="hero-chip info" href="./downloads/kaching-trade-tracker.pdf" download>⬇ Download a blank tracker (PDF, one page)</a>
                 <span style="color:var(--muted2);font-size:12px;margin-left:6px">Print one per stock and fill it in by hand.</span>
             </p>
             <ul class="help-list">
-                <li><strong>Profit (loss)</strong> = premium earned − exit premium (what you paid to buy it back; $0 if it
-                    expired), × 100 × contracts. Row 2: ($0.55 − $0.10) × 200 = $90.</li>
-                <li><strong>Running</strong> adds each row to the last. When it passes what the insurance cost, the insurance
-                    is paid for and the rest is profit.</li>
-                <li><strong>%</strong> = that row's profit or loss ÷ the worst case ($880) — how hard your money worked that week.</li>
-                <li><strong>Exit premium</strong> (highlighted) is the column to fill in at the end of each week — or when you
-                    close early.</li>
-                <li>The losing week (Jan 20) was paid back by the roll the next week — that's normal. Always write <strong>why</strong>
-                    in the last column; in a few months you won't remember.</li>
+                <li><strong>Result</strong> = what you sold the put for − what you paid to buy it back ($0 if it expired),
+                    × 100 × contracts. Week 2: ($0.55 − $0.10) × 200 = $90.</li>
+                <li><strong>Running total</strong> adds each week to the last (the green bar shows it growing). Once it passes
+                    what the insurance cost, the insurance is paid for and the rest is profit.</li>
+                <li><strong>Return on worst case</strong> = the net result ÷ the most you could have lost ($880) — how hard your
+                    money worked.</li>
+                <li>Fill in <strong>Bought back</strong> at the end of each week, or when you close early. The coloured edge
+                    shows each week at a glance: green made money, red lost, grey sat out.</li>
+                <li>Week 3's loss was paid back by the roll in week 4 — that's normal. Always write <strong>why</strong> in the
+                    note; in a few months you won't remember.</li>
             </ul>
         </section>
 
