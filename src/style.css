@@ -801,8 +801,8 @@ a { color: var(--brand); }
 }
 .kt .kt-cols th:nth-child(3) { min-width: 84px; }   /* "Stock price at trade" on two lines, like the PDF */
 
-/* Phones (iPhone 17 is 402 pt wide): all text about 1 pt larger (2026-12-19). Safari and Chrome scale every
-   text size by this, so the 12–14 px body text reads at ~13–15 px without touching each rule. */
+/* Phones (iPhone 17 is 402 pt wide): everything about 1 pt larger (2026-12-19). zoom works in Safari AND Chrome
+   (text-size-adjust only worked in Safari); text, pills and spacing grow together, the layout still fits the width. */
 @media (max-width: 640px) {
-    html, body { -webkit-text-size-adjust: 108%; text-size-adjust: 108%; }
+    body { zoom: 1.08; }
 }
