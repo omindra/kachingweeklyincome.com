@@ -201,7 +201,7 @@ function scannerRowHtml(c) {
             '" title="See the trade ideas for ' + escapeHtml(c.ticker) + '">' + escapeHtml(c.ticker) + '</a></td>' +
         '<td><span class="ke-score ' + scoreCls + '"' + scoreTitle(c) + '>' + c.totalScore.toFixed(0) + '</span></td>' +
         '<td><span class="ke-signal ' + badge.cls + '" title="' + badge.title + '">' +
-            escapeHtml(c.signal || '—') + '</span></td>' +
+            escapeHtml(signalText(c.signal)) + '</span></td>' +
         '<td>' + putTimingPill(c.putTiming, c.putTimingWhy) + '</td>' +
         '<td>' + fmtPrice(c.price) + '</td>' +
         '<td>' + laggardCell(c) + '</td>' +
@@ -489,6 +489,12 @@ function renderPlansTable(allPlansForTab) {
     wrap.innerHTML = html;
 }
 
+/** How a signal is shown: "Kaching Put" (the data keeps "KACHING PUT"); the others as they are. */
+function signalText(signal) {
+    if (!signal) return '—';
+    return signal === 'KACHING PUT' ? 'Kaching Put' : signal;
+}
+
 const SIGNAL_RANK = { 'KACHING PUT': 0, 'WATCH': 1, 'WAIT': 2, 'TOO EXTENDED': 3, 'FALLING KNIFE': 4 };
 
 /** The Scanner row for a ticker (null when the Scanner hasn't loaded or doesn't cover it). */
@@ -500,14 +506,14 @@ function signalRank(c) {
     return c && SIGNAL_RANK[c.signal] != null ? SIGNAL_RANK[c.signal] : 5;
 }
 
-/** "🔎 Scanner: KACHING PUT · 73" on a trade-idea card, coloured like the Scanner's signal. */
+/** "Scanner: Kaching Put" on a trade-idea card, coloured like the Scanner's signal (the score is on the Scanner tab). */
 function scannerPill(ticker) {
     const c = scannerFor(ticker);
     if (!c) return scannerCandidates.length
         ? '<span class="sc-pill none" title="Not in the latest Scanner run">Scanner: —</span>' : '';
     const tone = c.signal === 'KACHING PUT' ? 'go' : c.signal === 'WATCH' ? 'watch' : 'stop';
     return '<span class="sc-pill ' + tone + '" title="The Scanner\'s verdict on timing — trade ideas are sorted by this first, then by trade score">Scanner: '
-        + escapeHtml(c.signal || '?') + ' · ' + Math.round(c.totalScore || 0) + '</span>';
+        + escapeHtml(signalText(c.signal)) + '</span>';
 }
 
 // ── Ticker/plan cards ────────────────────────────────────────────────
@@ -560,7 +566,7 @@ function renderTickerCard(ticker, plans) {
             <div class="kc-pills">
                 ${first.direction ? `<span class="kc-pill" title="The stock screener's overall read of the chart — not a trade direction. Every Kaching idea sells puts."
                     style="color:${dirColor};background:${dirColor}22;border-color:${dirColor}55">${escapeHtml(screenerLabel(first.direction))}</span>` : ''}
-                ${pt ? putTimingPill(pt.label, pt.why, 'kc-pill', 'Put timing: ') : ''}
+                ${pt ? putTimingPill(pt.label, pt.why, 'kc-pill', 'Timing: ') : ''}
                 ${scannerPill(ticker).replace('sc-pill ', 'sc-pill kc-pill ')}
             </div>
         </div>
