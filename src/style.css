@@ -782,20 +782,19 @@ a { color: var(--brand); }
 .kc-pills .pt-pill.extended { border-color: rgba(96,165,250,.40); }
 .kc-pills .pt-pill.falling  { border-color: rgba(249,115,22,.40); }
 .kc-pills .pt-pill.broken   { border-color: rgba(239,68,68,.40); }
-/* trade-idea legs: the BUY and SELL lines line up in columns; what each leg is for at the end (2026-12-19) */
-.kc-leg { display: grid; grid-template-columns: 50px 82px 50px 92px 62px 1fr; align-items: baseline; column-gap: 6px; }
+/* One grid for all the legs (each leg's cells sit in it via display:contents), so every column — action, type,
+   strike, expiry, price, role — lines up across BUY and SELL at any width (2026-12-19). */
+.kc-legs { display: grid; grid-template-columns: repeat(5, max-content) 1fr; column-gap: 8px; align-items: baseline; }
+.kc-leg { display: contents; }
 .kc-act { font-weight: 700; white-space: nowrap; }
 .kc-right { white-space: nowrap; font-weight: 700; color: var(--text); }
 .kc-strike { color: var(--text); font-weight: 700; text-align: right; }
 .kc-exp, .kc-prem { color: var(--muted); white-space: nowrap; }
 .kc-role { font-family: var(--font-ui); font-size: 11px; color: var(--muted2); cursor: help; white-space: nowrap; }
-/* phones: natural spacing instead of fixed columns, the role on its own line, less nested padding */
+/* phones: tighter gaps, no role tags (the BUY / SELL lines are enough; "Why this idea" says what each is), less padding */
 @media (max-width: 560px) {
-    .kc-leg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin-bottom: 4px; }
-    .kc-act { min-width: 44px; }
-    .kc-right { min-width: 78px; }
-    .kc-strike { text-align: left; }
-    .kc-role { display: none; }   /* phones: the BUY / SELL lines are enough; "Why this idea" says what each is */
+    .kc-legs { grid-template-columns: repeat(5, max-content); column-gap: 6px; }
+    .kc-role { display: none; }
     .kc-card { padding: 14px 12px 12px; }
     .kc-plan { padding: 12px 10px; }
 }

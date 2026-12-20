@@ -655,7 +655,7 @@ function renderPlanCard(p, rank) {
                              margin-right:5px">Score</span>${score.toFixed(1)}/100
             </div>
         </div>
-        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text);
+        <div class="kc-legs" style="font-family:var(--font-mono);font-size:11px;color:var(--text);
                     line-height:1.7;margin-bottom:10px">${legs}</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
                     gap:12px;font-family:var(--font-mono);font-size:11px;
