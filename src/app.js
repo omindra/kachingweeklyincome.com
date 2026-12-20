@@ -222,14 +222,14 @@ function scoreTitle(c) {
     if (c.putTimingAdjust == null) return '';
     const a = c.putTimingAdjust;
     return ' title="Includes Put timing ' + (a > 0 ? '+' : '') + a.toFixed(0) +
-        ' points (🟢 Ready +15 · ⚪ Neutral 0 · 🔵 Extended −10 · 🟠 Pulling back / Falling −15 · 🔴 Broken −25)"';
+        ' points (🟢 Ready +15 · ⚪ Neutral 0 · 🔵 Near high −10 · 🟠 Pulling back / Falling −15 · 🔴 Broken −25)"';
 }
 
 // ── Put timing ─────────────────────────────────────────────────────────
 // Is now a good time to SELL puts on this stock? From how far it sits off its
 // 1-year high, its 20/50/200-day averages, RSI and the past week:
 //   🟢 Ready — pulled back, sell puts      ⚪ Neutral — no clear signal
-//   🔵 Extended — near the high: buy the long (insurance) put, wait to sell
+//   🔵 Near high (the data says Extended) — near the high: buy the long (insurance) put, wait to sell
 //   🟠 Pulling back (uptrend intact) / Falling — still dropping, wait
 //   🔴 Broken — below its averages, wait for a base
 // Ready stays Ready until RSI passes 50. Each moves the scanner score by the points in brackets on Help.
@@ -241,6 +241,7 @@ function putTimingPill(label, why, extraCls, prefix) {
     if (!label) return '<span class="dim">—</span>';
     const tone = PUT_TIMING_TONE[Array.from(label)[0]] || 'mid';
     label = label.replace('Mid-range', 'Neutral');   // exports before 2026-12-15 say Mid-range
+    label = label.replace('Extended', 'Near high');  // 2026-12-19: "Extended" was confused with the Too Extended signal
     const tip = label + (why ? ' — ' + why : '');
     let text = label.split(' — ')[0];
     // With a prefix (trade-idea cards): "Put timing: Neutral" — the colour carries the state, no emoji
@@ -575,18 +576,14 @@ function renderTickerCard(ticker, plans) {
     </div>`;
 }
 
-/** Plain-language label + explanation for the long (insurance) leg's
- *  expiration bucket — the raw enum (EXTENDED/STANDARD/NEAR/...) means
- *  nothing to a site visitor on its own. */
-function expirationWindowInfo(w) {
-    if (!w) return null;
-    const label = w.charAt(0) + w.slice(1).toLowerCase();
-    const tooltips = {
-        EXTENDED: 'The insurance put lasts longer than usual, so you replace it less often.',
-        STANDARD: 'The insurance put lasts the usual time (about 3 to 5 months).',
-        NEAR: 'The insurance put ends sooner than usual, so you will replace it sooner.'
-    };
-    return { label, tooltip: tooltips[w] || 'How long this plan\'s insurance put lasts.' };
+/** How long the insurance put lasts, in plain words (2026-12-19 — the old "Extended" label was easy to confuse with
+ *  the "Too Extended" signal). Buckets from the app: SHORT < 30 days, MEDIUM < 90, EXTENDED < 180, LEAP 180+. */
+function expirationWindowInfo(w, days) {
+    const span = { SHORT: 'under a month', MEDIUM: '1–3 months', EXTENDED: '3–6 months', LEAP: 'over 6 months' }[w];
+    const label = 'Insurance: ' + (days != null ? days + ' days' : (span || '?'));
+    const tooltip = 'How long the insurance put lasts' + (span ? ' (' + span + ')' : '')
+        + '. The book aims for about 120 days and closes it about 30 days before it ends.';
+    return { label, tooltip };
 }
 
 function renderPlanCard(p, rank) {
@@ -595,7 +592,7 @@ function renderPlanCard(p, rank) {
         : score >= 70 ? '#fbbf24'
             : '#94a3b8';
     const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '';
-    const windowInfo = expirationWindowInfo(p.expirationWindow);
+    const windowInfo = expirationWindowInfo(p.expirationWindow, p.daysToExpire);
 
     let legs = '';
     for (let i = 1; i <= 4; i++) {
@@ -646,8 +643,8 @@ function renderPlanCard(p, rank) {
                 ${medal} ${STRATEGY_NAMES[p.strategy] || p.strategy || 'KaChing Spread'}
                 <span style="color:var(--muted);font-weight:400;font-size:10px;
                              margin-left:6px">
-                    ${windowInfo ? `<span title="${escapeHtml(windowInfo.tooltip)}"
-                        style="border-bottom:1px dotted var(--muted);cursor:help">${escapeHtml(windowInfo.label)}</span> · ` : ''}${p.daysToExpire != null ? p.daysToExpire : '?'}d
+                    <span title="${escapeHtml(windowInfo.tooltip)}"
+                        style="border-bottom:1px dotted var(--muted);cursor:help;font-family:var(--font-ui)">🛡 ${escapeHtml(windowInfo.label)}</span>
                 </span>
             </div>
             <div style="font-family:var(--font-mono);font-size:14px;
