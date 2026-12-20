@@ -109,6 +109,8 @@ async function loadScanner() {
         scannerCandidates = candidates;
         renderEarningsBanner(candidates);
         applyScannerFilter();
+        if (allPlans.length) renderPlansTable(allPlans);   // trade ideas sort by the scanner's verdict
+        if (allBadges.length) applyTickersFilter();          // …and so do the Tickers
         meta.textContent = scanAt
             ? 'Scan from ' + new Date(scanAt).toLocaleString() + '  ·  ' + candidates.length + ' tickers'
             : candidates.length + ' tickers';
@@ -461,7 +463,11 @@ let tickersQuery = '';
 function applyTickersFilter() {
     const q = tickersQuery.trim().toUpperCase();
     const filtered = q ? allBadges.filter(b => b.ticker.toUpperCase().includes(q)) : allBadges;
-    renderUniverseBadges(filtered, q);
+    // Same order as the Options tab: the Scanner's verdict first, then the best trade score (2026-12-19)
+    const sorted = filtered.slice().sort((a, b) =>
+        signalRank(scannerFor(a.ticker)) - signalRank(scannerFor(b.ticker))
+        || (b.strategyScore == null ? -1 : b.strategyScore) - (a.strategyScore == null ? -1 : a.strategyScore));
+    renderUniverseBadges(sorted, q);
 }
 
 function renderUniverseBadges(badges, query) {
@@ -471,7 +477,7 @@ function renderUniverseBadges(badges, query) {
     const total = universeCountTotal != null ? universeCountTotal : allBadges.length;
     title.textContent = query
         ? '📡 Stocks and funds — ' + badges.length + ' of ' + total + ' match "' + escapeHtml(query) + '"'
-        : '📡 All the stocks and funds we follow — ' + total;
+        : '📡 All the stocks and funds we follow — ' + total + ' · sorted by the Scanner\'s verdict, then trade score';
     wrap.innerHTML = badges.length
         ? badges.map(badgeHtml).join('')
         : '<div class="ke-empty">No tickers match "' + escapeHtml(query) + '".</div>';
@@ -528,6 +534,8 @@ function badgeHtml(b) {
     if (pt) row2 += '<div class="uni-row2" style="margin-top:4px">' + putTimingPill(pt.label, pt.why) +
         (pt.weeklyOptions === false ? '<span class="uni-tag" title="No weekly options — monthly expiries only">📅 monthly</span>' : '') +
         '</div>';
+    const sc = scannerPill(b.ticker);
+    if (sc) row2 += '<div class="uni-row2" style="margin-top:4px">' + sc.replace('sc-pill ', 'sc-pill sc-left ') + '</div>';
 
     const optionsBtnHtml = '<button type="button" class="uni-options-btn" data-ticker="' +
         escapeHtml(b.ticker) + '" title="See the trade ideas for ' + escapeHtml(b.ticker) +
@@ -556,7 +564,7 @@ function renderPlansTable(allPlansForTab) {
 
     title.textContent = q
         ? '📊 Trade ideas — ' + plans.length + ' matching "' + plansTickerQuery.trim() + '"'
-        : '📊 Trade ideas — ' + plans.length + ' right now';
+        : '📊 Trade ideas — ' + plans.length + ' right now · sorted by the Scanner\'s verdict, then trade score';
 
     if (!plans.length) {
         wrap.innerHTML = '<div class="ke-empty">' +
@@ -570,9 +578,35 @@ function renderPlansTable(allPlansForTab) {
     // ticker can have more than one active plan at once.
     const byTicker = {};
     for (const p of plans) (byTicker[p.ticker] = byTicker[p.ticker] || []).push(p);
+    // Order: the Scanner's verdict first (KACHING PUT → WATCH → WAIT…), then the best trade score — so the top
+    // trade idea is always one the Scanner likes (2026-12-19; the two tabs used to disagree, e.g. XLY vs WDAY).
+    const best = t => Math.max(...byTicker[t].map(p => p.strategyScore || 0));
+    const order = Object.keys(byTicker).sort((a, b) =>
+        signalRank(scannerFor(a)) - signalRank(scannerFor(b)) || best(b) - best(a));
     let html = '';
-    for (const ticker of Object.keys(byTicker)) html += renderTickerCard(ticker, byTicker[ticker]);
+    for (const ticker of order) html += renderTickerCard(ticker, byTicker[ticker]);
     wrap.innerHTML = html;
+}
+
+const SIGNAL_RANK = { 'KACHING PUT': 0, 'WATCH': 1, 'WAIT': 2, 'TOO EXTENDED': 3, 'FALLING KNIFE': 4 };
+
+/** The Scanner row for a ticker (null when the Scanner hasn't loaded or doesn't cover it). */
+function scannerFor(ticker) {
+    return scannerCandidates.find(c => c.ticker === ticker) || null;
+}
+
+function signalRank(c) {
+    return c && SIGNAL_RANK[c.signal] != null ? SIGNAL_RANK[c.signal] : 5;
+}
+
+/** "🔎 Scanner: KACHING PUT · 73" on a trade-idea card, coloured like the Scanner's signal. */
+function scannerPill(ticker) {
+    const c = scannerFor(ticker);
+    if (!c) return scannerCandidates.length
+        ? '<span class="sc-pill none" title="Not in the latest Scanner run">🔎 Scanner: —</span>' : '';
+    const tone = c.signal === 'KACHING PUT' ? 'go' : c.signal === 'WATCH' ? 'watch' : 'stop';
+    return '<span class="sc-pill ' + tone + '" title="The Scanner\'s verdict on timing — trade ideas are sorted by this first, then by trade score">🔎 Scanner: '
+        + escapeHtml(c.signal || '?') + ' · ' + Math.round(c.totalScore || 0) + '</span>';
 }
 
 // ── Ticker/plan cards ────────────────────────────────────────────────
@@ -627,6 +661,7 @@ function renderTickerCard(ticker, plans) {
                              padding:2px 8px;background:${dirColor}22;
                              border-radius:var(--r)">${escapeHtml(screenerLabel(first.direction))}</span>` : ''}
                 ${pt ? putTimingPill(pt.label, pt.why, 'pt-card') : ''}
+                ${scannerPill(ticker)}
             </div>
             <div style="font-size:18px;font-weight:700;color:var(--text);
                         font-family:var(--font-mono)">${price}</div>

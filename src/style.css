@@ -740,3 +740,12 @@ a { color: var(--brand); }
 .kt tr.kt-skip td { color: var(--muted); font-style: italic; }
 .kt tr.kt-total td { background: #14284a; color: #fff; font-weight: 800; }
 .kt tr:not(.kt-title):not(.kt-section):not(.kt-total):hover td { background-color: rgba(96, 165, 250, .06); }
+
+/* ── Trade-idea card: the Scanner's verdict (2026-12-19) ─────────────── */
+.sc-pill { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono);
+           font-size: 10px; font-weight: 700; vertical-align: middle; border: 1px solid transparent; }
+.sc-pill.go    { color: #34d399; background: rgba(52, 211, 153, .12); border-color: rgba(52, 211, 153, .35); }
+.sc-pill.watch { color: #fbbf24; background: rgba(251, 191, 36, .12); border-color: rgba(251, 191, 36, .35); }
+.sc-pill.stop  { color: #f87171; background: rgba(248, 113, 113, .10); border-color: rgba(248, 113, 113, .30); }
+.sc-pill.none  { color: var(--muted); background: rgba(148, 163, 184, .08); border-color: rgba(148, 163, 184, .25); }
+.sc-pill.sc-left { margin-left: 0; }
