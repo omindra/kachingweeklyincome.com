@@ -613,7 +613,7 @@ function renderPlanCard(p, rank) {
         legs += `<div class="kc-leg">
             <span class="kc-act" style="color:${aColor}">${arrow} ${action}</span>
             <span class="kc-right">${right === 'P' ? (action === 'BUY' ? 'LONG PUT' : 'WEEKLY PUT') : rightFull}</span>
-            <span class="kc-strike">$${strike != null ? (strike % 1 ? strike.toFixed(2) : strike.toFixed(0)) : '?'}</span>
+            <span class="kc-strike">$${strike != null ? strike.toFixed(2) : '?'}</span>
             <span class="kc-exp">${fmtExp(exp)}</span>
             <span class="kc-prem">${premium != null ? '@ $' + premium.toFixed(2) : ''}</span>
             ${role}
