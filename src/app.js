@@ -626,14 +626,18 @@ function renderPlanCard(p, rank) {
         const dcColor = p.netDebitCredit >= 0 ? '#f87171' : '#34d399';
         metrics.push(detailMetric(dcLabel, '$' + Math.abs(p.netDebitCredit).toFixed(2), dcColor));
     }
-    if (p.maxProfit != null) metrics.push(detailMetric('Max profit', '$' + p.maxProfit.toFixed(0), '#34d399'));
-    if (p.maxLoss != null)   metrics.push(detailMetric('Max loss', '$' + p.maxLoss.toFixed(0), '#f87171'));
+    // Labels say what the numbers are (2026-12-21): not true maximums — an optimistic total, one week's risk, an estimate
+    if (p.maxProfit != null) metrics.push(detailMetric('If every week pays', '$' + p.maxProfit.toFixed(0), '#34d399',
+        'Weekly premium × the weeks you can sell before closing the insurance a month early, per contract. Assumes every week pays in full, so it is a best case, not a promise.'));
+    if (p.maxLoss != null)   metrics.push(detailMetric('Risk this week', '$' + p.maxLoss.toFixed(0), '#f87171',
+        'The book\'s risk for one week, per contract: the gap between the two strikes minus this week\'s premium (the insurance cost when both strikes are the same). Not the most the whole trade could lose.'));
     if (p.breakEven != null) metrics.push(detailMetric('Break-even', '$' + p.breakEven.toFixed(2), '#94a3b8'));
     if (p.breakEvenLow != null && p.breakEvenHigh != null) {
         metrics.push(detailMetric('BE range',
             '$' + p.breakEvenLow.toFixed(0) + '-$' + p.breakEvenHigh.toFixed(0), '#94a3b8'));
     }
-    if (p.returnOnRisk != null) metrics.push(detailMetric('ROR', p.returnOnRisk.toFixed(0) + '%', '#60a5fa'));
+    if (p.returnOnRisk != null) metrics.push(detailMetric('Est. return', p.returnOnRisk.toFixed(0) + '%', '#60a5fa',
+        'An estimate, not a promise: income if 70% of weeks pay, minus the insurance cost, as a % of the insurance cost.'));
     if (p.ivRank != null) {
         const ivColor = p.ivRank >= 60 ? '#f87171' : p.ivRank <= 30 ? '#34d399' : '#fbbf24';
         metrics.push(detailMetric('IV rank', p.ivRank.toFixed(0) + ' (' + (p.ivRegime || '?') + ')', ivColor));
@@ -693,8 +697,8 @@ function renderWhyBox(reasoning) {
     </div>`;
 }
 
-function detailMetric(label, value, color) {
-    return `<div>
+function detailMetric(label, value, color, tip) {
+    return `<div${tip ? ' title="' + escapeHtml(tip) + '" style="cursor:help"' : ''}>
         <div style="color:var(--muted);font-size:9px;text-transform:uppercase;
                     letter-spacing:1px;margin-bottom:2px">${label}</div>
         <div style="color:${color};font-weight:700;font-size:12px">${value}</div>
