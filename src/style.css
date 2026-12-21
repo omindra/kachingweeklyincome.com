@@ -65,8 +65,11 @@ html, body {
     -webkit-font-smoothing: antialiased;
     font-variant-numeric: tabular-nums;     /* digits line up in tables */
     /* Static site is view-only by design — no horizontal page scroll;
-       wide content (tables) scrolls in its own container instead. */
+       wide content (tables) scrolls in its own container instead.
+       clip, not hidden: hidden on html AND body turns body into its own scroll box, and the
+       sticky header then scrolled away with the page (2026-12-20). Old browsers fall back to hidden. */
     overflow-x: hidden;
+    overflow-x: clip;
 }
 /* body stays transparent so the grid below (z-index:-1) shows over html's background */
 body { background: transparent; }
@@ -610,10 +613,13 @@ a { color: var(--brand); }
 
 @media (max-width: 640px) {
     .page-wrap { padding: 14px; }
-    .site-header { padding: 12px 14px; position: static; }
+    /* phones: still pinned to the top, but slimmer — no tagline, tighter padding */
+    .site-header { padding: 8px 12px; gap: 8px; }
+    .site-brand .tag { display: none; }
+    .site-brand .mark { width: 30px; height: 30px; }
     .site-nav { width: 100%; }   /* phones: the nav sits under the brand — pages on the left, Help on the right */
     .site-nav a[href="./help.html"] { margin-left: auto; }
-    .help-card { scroll-margin-top: 16px; }
+    .help-card { scroll-margin-top: 104px; }   /* Help jump links land below the pinned header */
     .hero { flex-direction: column; gap: 12px; padding: 20px 16px 18px; }
     .hero::after { font-size: 130px; top: -16px; }
     .hero-icon { width: 44px; height: 44px; font-size: 22px; }
