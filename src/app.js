@@ -160,7 +160,7 @@ function renderScannerTable(candidates, query) {
     wrap.innerHTML =
         '<div class="ke-table-wrap"><table class="ke-table"><thead><tr>' +
         '<th>Ticker</th><th title="Overall score, 0–100 — higher is better">Score</th><th title="What to do now — see Help for each label">Signal</th>' +
-        '<th title="Is now a good time to sell puts on this stock? Hover over a cell to see why.">Put timing</th>' +
+        '<th title="Does this stock fit the book’s put-selling setup right now? Hover over a cell to see why.">Put timing</th>' +
         '<th>Price</th>' +
         '<th title="Did worse than the market lately? (One that stopped falling can be a good start.)">Laggard</th>' +
         '<th title="0–100 gauge: under 30 fell a lot, over 70 rose a lot. ✓ = turning up">RSI</th>' +
