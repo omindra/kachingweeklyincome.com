@@ -198,7 +198,7 @@ function scannerRowHtml(c) {
         : (badge.cls === 'falling-knife' || badge.cls === 'too-extended-warn' ? 'short' : '');
     return '<tr' + (rowCls ? ' class="' + rowCls + '"' : '') + '>' +
         '<td class="ticker"><a href="#" class="ke-plans-link ke-ticker-link" data-ticker="' + escapeHtml(c.ticker) +
-            '" title="See the trade ideas for ' + escapeHtml(c.ticker) + '">' + escapeHtml(c.ticker) + '</a></td>' +
+            '" title="See the example setups for ' + escapeHtml(c.ticker) + '">' + escapeHtml(c.ticker) + '</a></td>' +
         '<td><span class="ke-score ' + scoreCls + '"' + scoreTitle(c) + '>' + c.totalScore.toFixed(0) + '</span></td>' +
         '<td><span class="ke-signal ' + badge.cls + '" title="' + badge.title + '">' +
             escapeHtml(signalText(c.signal)) + '</span></td>' +
@@ -213,7 +213,7 @@ function scannerRowHtml(c) {
         '<td>' + c.liquidityScore.toFixed(1) + '/5</td>' +
         '<td>' + earningsCell(c) + '</td>' +
         '<td><a href="#" class="ke-plans-link" data-ticker="' + escapeHtml(c.ticker) +
-            '" title="See the trade ideas for ' + escapeHtml(c.ticker) + '">Options →</a></td>' +
+            '" title="See the example setups for ' + escapeHtml(c.ticker) + '">Options →</a></td>' +
         '</tr>';
 }
 
@@ -388,7 +388,7 @@ function bestSide(list, cls, label) {
 
 function renderBest(categories) {
     const wrap = document.getElementById('best-results');
-    if (!categories.length) { wrap.innerHTML = '<div class="ke-empty">No picks yet — check back soon.</div>'; return; }
+    if (!categories.length) { wrap.innerHTML = '<div class="ke-empty">No results yet — check back soon.</div>'; return; }
     const byKey = {};
     categories.forEach(c => byKey[c.key] = c);
     const used = new Set();
@@ -465,13 +465,13 @@ function renderPlansTable(allPlansForTab) {
         : allPlansForTab.filter(p => p.ticker.toUpperCase().includes(q));
 
     title.textContent = q
-        ? '📊 Trade ideas — ' + plans.length + ' matching "' + plansTickerQuery.trim() + '"'
-        : '📊 Trade ideas — ' + plans.length + ' right now · sorted by the Scanner\'s verdict, then trade score';
+        ? '📊 Example setups — ' + plans.length + ' matching "' + plansTickerQuery.trim() + '"'
+        : '📊 Example setups — ' + plans.length + ' right now · sorted by the Scanner\'s verdict, then trade score';
 
     if (!plans.length) {
         wrap.innerHTML = '<div class="ke-empty">' +
-            (q ? 'No trade ideas match "' + escapeHtml(plansTickerQuery.trim()) + '".'
-               : 'No trade ideas right now — check back soon.') +
+            (q ? 'No example setups match "' + escapeHtml(plansTickerQuery.trim()) + '".'
+               : 'No example setups right now — check back soon.') +
             '</div>';
         return;
     }
@@ -514,7 +514,7 @@ function scannerPill(ticker) {
     if (!c) return scannerCandidates.length
         ? '<span class="sc-pill none" title="Not in the latest Scanner run">Scanner: —</span>' : '';
     const tone = c.signal === 'KACHING PUT' ? 'go' : c.signal === 'WATCH' ? 'watch' : 'stop';
-    return '<span class="sc-pill ' + tone + '" title="The Scanner\'s verdict on timing — trade ideas are sorted by this first, then by trade score">Scanner: '
+    return '<span class="sc-pill ' + tone + '" title="The Scanner\'s verdict on timing — example setups are sorted by this first, then by trade score">Scanner: '
         + escapeHtml(signalText(c.signal)) + '</span>';
 }
 
@@ -649,7 +649,7 @@ function renderPlanCard(p, rank) {
                 ${medal} ${STRATEGY_NAMES[p.strategy] || p.strategy || 'KaChing Spread'}
             </div>
             <div style="font-family:var(--font-mono);font-size:14px;
-                        font-weight:700;color:${scoreColor}" title="How good this trade idea looks, out of 100.">
+                        font-weight:700;color:${scoreColor}" title="How good this setup looks, out of 100.">
                 <span style="color:var(--muted);font-weight:400;font-size:9px;
                              text-transform:uppercase;letter-spacing:0.05em;
                              margin-right:5px">Score</span>${score.toFixed(1)}/100

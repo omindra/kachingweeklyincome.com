@@ -130,6 +130,7 @@ a { color: var(--brand); }
 }
 .site-nav a.active { background: rgba(0,201,255,.16); color: var(--accent); border-color: rgba(0,201,255,.55); }
 .site-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.site-nav a.nav-x { font-size: 13px; padding: 4px 11px; }   /* X (Twitter) link — just the 𝕏 mark */
 
 /* ── Page shell ──────────────────────────────────────────────────── */
 .page-wrap { max-width: 1200px; margin: 0 auto; padding: 24px 28px; }
@@ -619,6 +620,9 @@ a { color: var(--brand); }
     .site-brand .mark { width: 30px; height: 30px; }
     .site-nav { width: 100%; }   /* phones: the nav sits under the brand — pages on the left, Help on the right */
     .site-nav a[href="./help.html"] { margin-left: auto; }
+    .site-nav { gap: 6px; flex-wrap: nowrap; }   /* all five pills (incl. 𝕏) on one row down to 360px */
+    .site-nav a { padding: 5px 9px; }
+    .site-nav a.nav-x { padding: 4px 8px; }
     .help-card { scroll-margin-top: 104px; }   /* Help jump links land below the pinned header */
     .hero { flex-direction: column; gap: 12px; padding: 20px 16px 18px; }
     .hero::after { font-size: 130px; top: -16px; }
