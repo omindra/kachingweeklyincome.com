@@ -609,6 +609,11 @@ a { color: var(--brand); }
 #cookie-consent-banner #cc-accept {
     background: rgba(0,201,255,.16); color: var(--accent); border-color: rgba(0,201,255,.55);
 }
+/* Scanner rows with no example setup today (2026-12-21): greyed out, listed last */
+.ke-table tr.no-setup td { opacity: .45; }
+.ke-table tr.no-setup:hover td { opacity: .7; }
+.no-setup-note { color: var(--muted); font-size: 11px; cursor: help; }
+
 #cookie-consent-banner #cc-accept:hover { background: rgba(0,201,255,.26); color: var(--white); }
 #cookie-consent-banner #cc-decline:hover { border-color: var(--accent); color: var(--white); }
 

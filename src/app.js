@@ -98,6 +98,22 @@ function switchTab(name) {
 
 let scannerCandidates = [];
 let scannerTickerQuery = '';
+let scannerScanAt = null;
+// Tickers with at least one example setup (2026-12-21): the Scanner greys out the rest (no "Options →" to click)
+// and lists them last. null until plans.json loads; if it never does, every row stays normal.
+let planTickers = null;
+
+/** False only when plans.json has loaded and this ticker has no example setup. */
+function hasSetup(c) {
+    return !planTickers || planTickers.has(String(c.ticker).toUpperCase());
+}
+
+function updateScannerMeta() {
+    const meta = document.getElementById('scanner-meta');
+    const all = scannerCandidates.length, withSetup = scannerCandidates.filter(hasSetup).length;
+    const count = all + ' tickers' + (planTickers && withSetup !== all ? ' · ' + withSetup + ' with example setups' : '');
+    meta.textContent = scannerScanAt ? 'Scan from ' + new Date(scannerScanAt).toLocaleString() + '  ·  ' + count : count;
+}
 
 async function loadScanner() {
     const meta = document.getElementById('scanner-meta');
@@ -108,12 +124,9 @@ async function loadScanner() {
         const scanAt = body.data && body.data.scanAt;
         const candidates = (body.data && body.data.candidates) || [];
         scannerCandidates = candidates;
-        renderEarningsBanner(candidates);
+        scannerScanAt = scanAt || null;
         applyScannerFilter();
         if (allPlans.length) renderPlansTable(allPlans);   // trade ideas sort by the scanner's verdict
-        meta.textContent = scanAt
-            ? 'Scan from ' + new Date(scanAt).toLocaleString() + '  ·  ' + candidates.length + ' tickers'
-            : candidates.length + ' tickers';
     } catch (e) {
         meta.textContent = '⚠ Could not load scanner data: ' + e.message;
         document.getElementById('scanner-results').innerHTML =
@@ -126,7 +139,9 @@ async function loadScanner() {
 function applyScannerFilter() {
     const q = scannerTickerQuery.trim().toUpperCase();
     const filtered = q ? scannerCandidates.filter(c => c.ticker.toUpperCase().includes(q)) : scannerCandidates;
+    renderEarningsBanner(scannerCandidates);
     renderScannerTable(filtered, q);
+    updateScannerMeta();
 }
 
 const EARNINGS_BANNER_DAYS = 5;
@@ -152,11 +167,13 @@ function renderScannerTable(candidates, query) {
     const wrap = document.getElementById('scanner-results');
     if (!candidates.length) {
         wrap.innerHTML = '<div class="ke-empty">' +
-            (query ? 'No tickers match "' + escapeHtml(query) + '".' : 'No scan data yet — check back soon.') +
+            (query ? 'No tickers match "' + escapeHtml(query) + '".'
+                : 'No scan data yet — check back soon.') +
             '</div>';
         return;
     }
-    const sorted = candidates.slice().sort((a, b) => b.totalScore - a.totalScore);
+    // Tickers with an example setup first, then by score; the rest (greyed out) after
+    const sorted = candidates.slice().sort((a, b) => (hasSetup(b) - hasSetup(a)) || (b.totalScore - a.totalScore));
     wrap.innerHTML =
         '<div class="ke-table-wrap"><table class="ke-table"><thead><tr>' +
         '<th>Ticker</th><th title="Overall score, 0–100 — higher is better">Score</th><th title="What to do now — see Help for each label">Signal</th>' +
@@ -196,9 +213,14 @@ function scannerRowHtml(c) {
     // Row edge colour (style.css tr.buy / tr.short): green for an entry, red for danger
     const rowCls = badge.cls === 'kaching-put' ? 'buy'
         : (badge.cls === 'falling-knife' || badge.cls === 'too-extended-warn' ? 'short' : '');
-    return '<tr' + (rowCls ? ' class="' + rowCls + '"' : '') + '>' +
-        '<td class="ticker"><a href="#" class="ke-plans-link ke-ticker-link" data-ticker="' + escapeHtml(c.ticker) +
-            '" title="See the example setups for ' + escapeHtml(c.ticker) + '">' + escapeHtml(c.ticker) + '</a></td>' +
+    const setup = hasSetup(c);
+    const cls = (rowCls + (setup ? '' : ' no-setup')).trim();
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') +
+            (setup ? '' : ' title="No example setup for ' + escapeHtml(c.ticker) + ' right now"') + '>' +
+        '<td class="ticker">' + (setup
+            ? '<a href="#" class="ke-plans-link ke-ticker-link" data-ticker="' + escapeHtml(c.ticker) +
+              '" title="See the example setups for ' + escapeHtml(c.ticker) + '">' + escapeHtml(c.ticker) + '</a>'
+            : escapeHtml(c.ticker)) + '</td>' +
         '<td><span class="ke-score ' + scoreCls + '"' + scoreTitle(c) + '>' + c.totalScore.toFixed(0) + '</span></td>' +
         '<td><span class="ke-signal ' + badge.cls + '" title="' + badge.title + '">' +
             escapeHtml(signalText(c.signal)) + '</span></td>' +
@@ -212,8 +234,10 @@ function scannerRowHtml(c) {
         '<td>' + ivCell(c) + '</td>' +
         '<td>' + c.liquidityScore.toFixed(1) + '/5</td>' +
         '<td>' + earningsCell(c) + '</td>' +
-        '<td><a href="#" class="ke-plans-link" data-ticker="' + escapeHtml(c.ticker) +
-            '" title="See the example setups for ' + escapeHtml(c.ticker) + '">Options →</a></td>' +
+        '<td>' + (setup
+            ? '<a href="#" class="ke-plans-link" data-ticker="' + escapeHtml(c.ticker) +
+              '" title="See the example setups for ' + escapeHtml(c.ticker) + '">Options →</a>'
+            : '<span class="no-setup-note" title="The scanner found no example setup today — e.g. earnings before the weekly expiry, the weekly put pays too little, or no suitable strike">No setup</span>') + '</td>' +
         '</tr>';
 }
 
@@ -429,7 +453,9 @@ async function loadPlans() {
         const data = body.data || {};
         allPlans = data.diagonalPlans || [];
         putTimingByTicker = data.putTiming || {};
+        planTickers = new Set(allPlans.map(p => String(p.ticker).toUpperCase()));
         renderPlansTable(allPlans);
+        if (scannerCandidates.length) applyScannerFilter();   // hide scanner rows with no example setup
         const asOf = body.exportedAt
             ? 'Data as of ' + new Date(body.exportedAt).toLocaleString()
             : '';
