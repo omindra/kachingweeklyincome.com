@@ -820,3 +820,18 @@ a { color: var(--brand); }
 @media (max-width: 640px) {
     body { zoom: 1.08; }
 }
+
+/* Scanner column guide under the table */
+.scanner-legend { margin-top: 18px; }
+.scanner-legend summary { cursor: pointer; font-family: var(--font-ui); font-weight: 700; color: var(--white); padding: 6px 0; }
+.scanner-legend-eg { font-size: .85em; opacity: .8; margin: 6px 0 10px; line-height: 1.5; }
+.scanner-legend .glossary-table td:last-child { white-space: normal; min-width: 140px; }
+@media (max-width: 600px) {
+    /* Phones: the example goes under the explanation instead of a cramped third column */
+    .scanner-legend .glossary-table thead { display: none; }
+    .scanner-legend .glossary-table tr { display: grid; grid-template-columns: 84px 1fr; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .scanner-legend .glossary-table td { border-bottom: none; }
+    .scanner-legend .glossary-table td:first-child { grid-row: span 2; white-space: normal; }
+    .scanner-legend .glossary-table td:last-child { min-width: 0; padding-top: 0; opacity: .75; font-style: italic; }
+    .scanner-legend .glossary-table td:last-child::before { content: "e.g. "; }
+}
