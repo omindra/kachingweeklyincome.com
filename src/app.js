@@ -47,6 +47,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Scanner ticker and "Options →" links jump to the Options tab filtered to that ticker.
     document.getElementById('scanner-results').addEventListener('click', (e) => {
+        const th = e.target.closest('th[data-sort]');
+        if (th) {
+            const col = th.dataset.sort;
+            scannerSort = scannerSort && scannerSort.col === col
+                ? { col, dir: -scannerSort.dir }
+                : { col, dir: SCANNER_SORT[col].dir };
+            applyScannerFilter();
+            return;
+        }
         const link = e.target.closest('.ke-plans-link');
         if (!link) return;
         e.preventDefault();
@@ -98,6 +107,7 @@ function switchTab(name) {
 
 let scannerCandidates = [];
 let scannerTickerQuery = '';
+let scannerSort = null;   // { col, dir } after a header click; null = default order (setups first, then score)
 let scannerScanAt = null;
 // Tickers with at least one example setup (2026-12-21): the Scanner greys out the rest (no "Options →" to click)
 // and lists them last. null until plans.json loads; if it never does, every row stays normal.
@@ -173,24 +183,67 @@ function renderScannerTable(candidates, query) {
         return;
     }
     // Tickers with an example setup first, then by score; the rest (greyed out) after
-    const sorted = candidates.slice().sort((a, b) => (hasSetup(b) - hasSetup(a)) || (b.totalScore - a.totalScore));
+    const sorted = sortScanner(candidates);
     wrap.innerHTML =
         '<div class="ke-table-wrap"><table class="ke-table"><thead><tr>' +
-        '<th>Ticker</th><th title="Overall score, 0–100 — higher is better">Score</th><th title="What to do now — see Help for each label">Signal</th>' +
-        '<th title="Does this stock fit the book’s put-selling setup right now? Hover over a cell to see why.">Put timing</th>' +
-        '<th>Price</th>' +
-        '<th title="Did worse than the market lately? (One that stopped falling can be a good start.)">Laggard</th>' +
-        '<th title="0–100 gauge: under 30 fell a lot, over 70 rose a lot. ✓ = turning up">RSI</th>' +
-        '<th title="Is the push turning up? ✓ = yes">MACD</th>' +
-        '<th title="Above the 50-day and 200-day averages? ✓ = yes">Trend</th>' +
-        '<th title="Doing better or worse than the S&amp;P 500">RS vs SPY</th>' +
-        '<th title="Are its options expensive right now compared with its own past year? Higher pays sellers more.">IV Rank</th>' +
-        '<th title="How easy the options are to trade">Liquidity</th>' +
-        '<th title="Days until the next earnings report — funds (ETFs) have none">Earnings</th>' +
-        '<th>Plans</th>' +
+        scannerTh('ticker', 'Ticker', '') +
+        scannerTh('score', 'Score', 'Overall score, 0–100 — higher is better') +
+        scannerTh('signal', 'Signal', 'What to do now — see Help for each label') +
+        scannerTh('timing', 'Put timing', 'Does this stock fit the book’s put-selling setup right now? Hover over a cell to see why.') +
+        scannerTh('price', 'Price', '') +
+        scannerTh('laggard', 'Laggard', 'Did worse than the market lately? (One that stopped falling can be a good start.)') +
+        scannerTh('rsi', 'RSI', '0–100 gauge: under 30 fell a lot, over 70 rose a lot. ✓ = turning up') +
+        scannerTh('macd', 'MACD', 'Is the push turning up? ✓ = yes') +
+        scannerTh('trend', 'Trend', 'Above the 50-day and 200-day averages? ✓ = yes') +
+        scannerTh('rs', 'RS vs SPY', 'Doing better or worse than the S&amp;P 500') +
+        scannerTh('iv', 'IV Rank', 'Are its options expensive right now compared with its own past year? Higher pays sellers more.') +
+        scannerTh('liquidity', 'Liquidity', 'How easy the options are to trade') +
+        scannerTh('earnings', 'Earnings', 'Days until the next earnings report — funds (ETFs) have none') +
+        scannerTh('plans', 'Plans', '') +
         '</tr></thead><tbody>' +
         sorted.map(scannerRowHtml).join('') +
         '</tbody></table></div>';
+}
+
+// ── Scanner sorting: click a header to sort, click again to flip ──────
+const TIMING_RANK = { '🟢': 5, '⚪': 4, '🔵': 3, '🟠': 2, '🔴': 1 };
+// dir: the first-click direction (-1 = high to low, 1 = low to high)
+const SCANNER_SORT = {
+    ticker:    { dir: 1,  val: c => c.ticker },
+    score:     { dir: -1, val: c => c.totalScore },
+    signal:    { dir: -1, val: c => SIGNAL_RANK[c.signal] == null ? null : -SIGNAL_RANK[c.signal] },   // SIGNAL_RANK: 0 = best
+    timing:    { dir: -1, val: c => c.putTiming ? TIMING_RANK[Array.from(c.putTiming)[0]] : null },
+    price:     { dir: -1, val: c => c.price },
+    laggard:   { dir: -1, val: c => c.laggardScore },
+    rsi:       { dir: -1, val: c => c.rsiScore },
+    macd:      { dir: -1, val: c => c.macdScore },
+    trend:     { dir: -1, val: c => c.trendScore },
+    rs:        { dir: -1, val: c => c.relativeStrengthScore },
+    iv:        { dir: -1, val: c => c.volatilityScore },
+    liquidity: { dir: -1, val: c => c.liquidityScore },
+    earnings:  { dir: 1,  val: c => (c.earningsInDays == null || c.earningsInDays < 0) ? null : c.earningsInDays },
+    plans:     { dir: -1, val: c => hasSetup(c) ? 1 : 0 },
+};
+
+function sortScanner(candidates) {
+    const byDefault = (a, b) => (hasSetup(b) - hasSetup(a)) || (b.totalScore - a.totalScore);
+    if (!scannerSort) return candidates.slice().sort(byDefault);
+    const { col, dir } = scannerSort, val = SCANNER_SORT[col].val;
+    return candidates.slice().sort((a, b) => {
+        const x = val(a), y = val(b);
+        if (x == null || y == null) return (x == null) - (y == null) || byDefault(a, b);   // blanks always last
+        const d = typeof x === 'string' ? x.localeCompare(y) : x - y;
+        return d * dir || byDefault(a, b);
+    });
+}
+
+function scannerTh(col, label, title) {
+    const on = scannerSort && scannerSort.col === col;
+    const arrow = on ? (scannerSort.dir < 0 ? ' ▼' : ' ▲') : '';
+    return '<th data-sort="' + col + '" class="sortable' + (on ? ' sorted' : '') + '"' +
+        ' title="' + (title ? title + ' — ' : '') + 'click to sort"' +
+        (on ? ' aria-sort="' + (scannerSort.dir < 0 ? 'descending' : 'ascending') + '"' : '') + '>' +
+        label + arrow + '</th>';
 }
 
 function sharpDrop(c) {

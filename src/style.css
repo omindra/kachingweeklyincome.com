@@ -835,3 +835,8 @@ a { color: var(--brand); }
     .scanner-legend .glossary-table td:last-child { min-width: 0; padding-top: 0; opacity: .75; font-style: italic; }
     .scanner-legend .glossary-table td:last-child::before { content: "e.g. "; }
 }
+
+/* Scanner: sortable headers */
+.ke-table th.sortable { cursor: pointer; user-select: none; }
+.ke-table th.sortable:hover { color: var(--white); }
+.ke-table th.sorted { color: var(--white); }
