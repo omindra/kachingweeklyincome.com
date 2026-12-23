@@ -239,7 +239,7 @@ function sortScanner(candidates) {
 
 function scannerTh(col, label, title) {
     const on = scannerSort && scannerSort.col === col;
-    const arrow = on ? (scannerSort.dir < 0 ? ' ▼' : ' ▲') : '';
+    const arrow = on ? (scannerSort.dir < 0 ? '\u00a0▼' : '\u00a0▲') : '';   // non-breaking space keeps the arrow on the label's line
     return '<th data-sort="' + col + '" class="sortable' + (on ? ' sorted' : '') + '"' +
         ' title="' + (title ? title + ' — ' : '') + 'click to sort"' +
         (on ? ' aria-sort="' + (scannerSort.dir < 0 ? 'descending' : 'ascending') + '"' : '') + '>' +
