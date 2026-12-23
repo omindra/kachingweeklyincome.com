@@ -138,30 +138,26 @@
         <details class="scanner-legend" open>
             <summary>📘 What each column means</summary>
             <p class="scanner-legend-eg">Example row: <strong>EBAY</strong> · 56 · Watch · 🟢 Ready · $100.24 ·
-                0/20 (+13pp, p73) · ✓ 20/20 (32→35) · ✓ 10/20 (−0.40) · 0/15 50MA✗ 200MA✗ · 0/10 · 10/10 · 0.9/5 · 36d</p>
+                0/20 (+13pp, p73) · ✓ 20/20 (32→35) · ✓ 10/20 (−0.40) · 0/15 50MA✗ 200MA✗ · 0/10 · 10/10 · 0.9/5 · 36d<br/>
+                A number like 20/20 means points earned out of the most possible.</p>
             <div style="overflow-x:auto">
             <table class="glossary-table">
-                <thead><tr><th>Column</th><th>How to read it</th><th>In the example</th></tr></thead>
+                <thead><tr><th>Column</th><th>What it means</th><th>In the example</th></tr></thead>
                 <tbody>
-                <tr><td>Ticker</td><td>The stock or fund. Click it to see its example setup (greyed-out rows have none today).</td><td>EBAY</td></tr>
-                <tr><td>Score</td><td>0–100: the points columns added up, plus or minus Put timing. Green 70+, amber 55+, red below.</td><td>56: middling</td></tr>
-                <tr><td>Signal</td><td><span class="kg-tag go">Kaching Put</span> score 70+ and ready ·
-                    <span class="kg-tag watch">Watch</span> score 55+, or good but not ready ·
-                    <span class="kg-tag stop">Wait</span> / <span class="kg-tag stop">Falling Knife</span> / <span class="kg-tag stop">Too Extended</span> not now.</td><td>Watch: close, not there yet</td></tr>
-                <tr><td>Put timing</td><td>Is now a good time to sell puts? 🟢 Ready (pulled back and steadied) · ⚪ Neutral · 🔵 Near high · 🟠 Falling · 🔴 Broken. Hover for why. Adds +15 to −25 to the score.</td><td>🟢 Ready (+15)</td></tr>
-                <tr><td>Price</td><td>Stock price when the scan ran.</td><td>$100.24</td></tr>
-                <tr><td>Laggard</td><td>Points out of 20 for doing <em>worse</em> than the S&amp;P 500 over the past year.
-                    In brackets: how far ahead (+) or behind (−) the S&amp;P it is, in percentage points (pp), and its rank out of 100 among everything scanned (p0 = worst, p100 = best).</td><td>0/20: it beat the S&amp;P by 13pp (rank 73), so no laggard points</td></tr>
-                <tr><td>RSI</td><td>Points out of 20. RSI is a 0–100 gauge (under 30 = fell a lot, over 70 = rose a lot).
-                    ✓ = turning up from a low level. In brackets: RSI before → now.</td><td>✓ 20/20: up from 32 to 35, turning up from low</td></tr>
-                <tr><td>MACD</td><td>Points out of 20. ✓ = the downward push is fading and turning up.
-                    In brackets: the MACD histogram. Below 0 = still falling; rising toward 0 or above = turning up.</td><td>✓ 10/20: still −0.40 but improving</td></tr>
-                <tr><td>Trend</td><td>Points out of 15 for trading above the 50-day (50MA) and 200-day (200MA) average price. ✓ above, ✗ below.</td><td>0/15: below both averages</td></tr>
-                <tr><td>RS vs SPY</td><td>Points out of 10 for doing better than the S&amp;P 500 recently (weeks, not the past year).</td><td>0/10: lagging lately</td></tr>
-                <tr><td>IV Rank</td><td>Points out of 10 for how pricey its options are compared with its own past year. An IV Rank of 40–80 gets full points, so puts pay well. Hover to see the rank.</td><td>10/10: options pay well now</td></tr>
-                <tr><td>Liquidity</td><td>Points out of 5 for how easy the options are to trade (tight bid/ask, enough contracts). Low = check the spread first.</td><td>0.9/5: thin, use limit orders</td></tr>
-                <tr><td>Earnings</td><td>Days to the next earnings report. 📅 = a week or less, so sit out (no weekly put through earnings). Funds show —.</td><td>36d: clear for now</td></tr>
-                <tr><td>Plans</td><td>"Options →" opens the example setup. "No setup" = none today (earnings before expiry, premium too small, or no suitable strike).</td><td>Options → (EBAY has a setup) or No setup</td></tr>
+                <tr><td>Ticker</td><td>The stock or fund. Click it for its example setup.</td><td>EBAY</td></tr>
+                <tr><td>Score</td><td>Overall score, 0–100 — higher is better.</td><td>56</td></tr>
+                <tr><td>Signal</td><td>What to do now — see Help for each label.</td><td>Watch</td></tr>
+                <tr><td>Put timing</td><td>Does this stock fit the book’s put-selling setup right now? Hover over a cell to see why.</td><td>🟢 Ready</td></tr>
+                <tr><td>Price</td><td>Stock price at the last scan.</td><td>$100.24</td></tr>
+                <tr><td>Laggard</td><td>Did worse than the market lately? (One that stopped falling can be a good start.) In brackets: vs the S&amp;P 500 in % points, and rank out of 100.</td><td>0/20 — beat the market by 13pp</td></tr>
+                <tr><td>RSI</td><td>0–100 gauge: under 30 fell a lot, over 70 rose a lot. ✓ = turning up. In brackets: before → now.</td><td>✓ 20/20 (32→35)</td></tr>
+                <tr><td>MACD</td><td>Is the push turning up? ✓ = yes.</td><td>✓ 10/20 (−0.40)</td></tr>
+                <tr><td>Trend</td><td>Above the 50-day and 200-day averages? ✓ = yes.</td><td>0/15 — below both</td></tr>
+                <tr><td>RS vs SPY</td><td>Doing better or worse than the S&amp;P 500.</td><td>0/10</td></tr>
+                <tr><td>IV Rank</td><td>Are its options expensive right now compared with its own past year? Higher pays sellers more.</td><td>10/10</td></tr>
+                <tr><td>Liquidity</td><td>How easy the options are to trade.</td><td>0.9/5 — thin</td></tr>
+                <tr><td>Earnings</td><td>Days until the next earnings report — funds (ETFs) have none.</td><td>36d</td></tr>
+                <tr><td>Plans</td><td>Options → shows the example setup. No setup = none today.</td><td>—</td></tr>
                 </tbody>
             </table>
             </div>
