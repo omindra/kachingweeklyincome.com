@@ -109,6 +109,8 @@ let scannerCandidates = [];
 let scannerTickerQuery = '';
 let scannerSort = null;   // { col, dir } after a header click; null = default order (setups first, then score)
 let scannerScanAt = null;
+// 🔝 Only the top 20 rows are published (2026-12-29); the rest come as { ticker: verdict } for the trade-idea pills
+let scannerOthers = {};
 // Tickers with at least one example setup (2026-12-21): the Scanner greys out the rest (no "Options →" to click)
 // and lists them last. null until plans.json loads; if it never does, every row stays normal.
 let planTickers = null;
@@ -121,7 +123,9 @@ function hasSetup(c) {
 function updateScannerMeta() {
     const meta = document.getElementById('scanner-meta');
     const all = scannerCandidates.length, withSetup = scannerCandidates.filter(hasSetup).length;
-    const count = all + ' tickers' + (planTickers && withSetup !== all ? ' · ' + withSetup + ' with example setups' : '');
+    const others = Object.keys(scannerOthers).length;
+    const count = (others ? 'Top ' + all + ' of ' + (all + others) + ' tickers (best signal, then score)' : all + ' tickers')
+        + (planTickers && withSetup !== all ? ' · ' + withSetup + ' with example setups' : '');
     meta.textContent = scannerScanAt ? 'Scan from ' + new Date(scannerScanAt).toLocaleString() + '  ·  ' + count : count;
 }
 
@@ -134,6 +138,7 @@ async function loadScanner() {
         const scanAt = body.data && body.data.scanAt;
         const candidates = (body.data && body.data.candidates) || [];
         scannerCandidates = candidates;
+        scannerOthers = (body.data && body.data.otherSignals) || {};
         scannerScanAt = scanAt || null;
         applyScannerFilter();
         if (allPlans.length) renderPlansTable(allPlans);   // trade ideas sort by the scanner's verdict
@@ -226,7 +231,8 @@ const SCANNER_SORT = {
 };
 
 function sortScanner(candidates) {
-    const byDefault = (a, b) => (hasSetup(b) - hasSetup(a)) || (b.totalScore - a.totalScore);
+    const byDefault = (a, b) => (hasSetup(b) - hasSetup(a))
+        || (a.rank != null && b.rank != null ? a.rank - b.rank : 0) || (b.totalScore - a.totalScore);
     if (!scannerSort) return candidates.slice().sort(byDefault);
     const { col, dir } = scannerSort, val = SCANNER_SORT[col].val;
     return candidates.slice().sort((a, b) => {
@@ -583,7 +589,9 @@ const SIGNAL_RANK = { 'KACHING PUT': 0, 'WATCH': 1, 'WAIT': 2, 'TOO EXTENDED': 3
 
 /** The Scanner row for a ticker (null when the Scanner hasn't loaded or doesn't cover it). */
 function scannerFor(ticker) {
-    return scannerCandidates.find(c => c.ticker === ticker) || null;
+    const c = scannerCandidates.find(c => c.ticker === ticker);
+    if (c) return c;
+    return scannerOthers[ticker] ? { ticker, signal: scannerOthers[ticker] } : null;   // past the top 20: verdict only
 }
 
 function signalRank(c) {
