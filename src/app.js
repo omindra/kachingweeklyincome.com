@@ -211,7 +211,7 @@ function renderScannerTable(candidates, query) {
 }
 
 // ── Scanner sorting: click a header to sort, click again to flip ──────
-const TIMING_RANK = { '🟢': 5, '⚪': 4, '🔵': 3, '🟠': 2, '🔴': 1 };
+const TIMING_RANK = { '🟢': 5, '🟤': 4.5, '⚪': 4, '🔵': 3, '🟠': 2, '🔴': 1 };   // 🟤 Basing (2026-12-29) just under 🟢
 // dir: the first-click direction (-1 = high to low, 1 = low to high)
 const SCANNER_SORT = {
     ticker:    { dir: 1,  val: c => c.ticker },
@@ -317,7 +317,7 @@ function scoreTitle(c) {
 //   🔴 Broken — below its averages, wait for a base
 // Ready stays Ready until RSI passes 50. Each moves the scanner score by the points in brackets on Help.
 
-const PUT_TIMING_TONE = { '🟢': 'ready', '🔵': 'extended', '⚪': 'mid', '🟠': 'falling', '🔴': 'broken' };
+const PUT_TIMING_TONE = { '🟢': 'ready', '🟤': 'basing', '🔵': 'extended', '⚪': 'mid', '🟠': 'falling', '🔴': 'broken' };
 
 /** "🟢 Ready — sell puts" → a coloured "🟢 Ready" pill; full label + why on hover. */
 function putTimingPill(label, why, extraCls, prefix) {
