@@ -149,6 +149,45 @@ async function loadScanner() {
     }
 }
 
+// ── 📈 TradingView chart when a filter leaves one ticker (2026-12-29) ──────────────────────────
+// TradingView's free Advanced Chart widget: daily candles, last 12 months, Bollinger Bands (20, 2). The embed ties the
+// bar size to the range (3M = 1-hour bars, 6M = 2-hour), so 12M is the shortest range with daily bars. Loaded only
+// when a filter narrows a tab to a single ticker, after typing pauses, so the page stays light otherwise.
+const tvShown = {};      // container id → ticker on screen
+const tvTimers = {};
+function tvChart(id, ticker) {
+    clearTimeout(tvTimers[id]);
+    const box = document.getElementById(id);
+    if (!box) return;
+    if (!ticker) { box.hidden = true; box.innerHTML = ''; tvShown[id] = null; return; }
+    if (tvShown[id] === ticker && !box.hidden) return;
+    tvTimers[id] = setTimeout(() => {
+        tvShown[id] = ticker;
+        box.hidden = false;
+        box.innerHTML = '<div class="tv-chart-head">📈 ' + escapeHtml(ticker) + ' — last 12 months, daily · Bollinger Bands (20, 2)</div>'
+            + '<div class="tv-chart-box"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>'
+            + '<div class="tv-chart-credit"><a href="https://www.tradingview.com/symbols/' + encodeURIComponent(ticker)
+            + '/" rel="noopener nofollow" target="_blank">' + escapeHtml(ticker) + ' chart by TradingView</a></div>';
+        const s = document.createElement('script');
+        s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+        s.async = true;
+        s.textContent = JSON.stringify({
+            autosize: true, symbol: ticker, interval: 'D', range: '12M', timezone: 'America/New_York',
+            theme: 'dark', style: '1', locale: 'en', backgroundColor: 'rgba(13, 16, 24, 1)',
+            hide_side_toolbar: true, hide_top_toolbar: false, allow_symbol_change: false, save_image: false,
+            calendar: false, hide_volume: true, studies: ['STD;Bollinger_Bands'], support_host: 'https://www.tradingview.com'
+        });
+        box.querySelector('.tradingview-widget-container').appendChild(s);
+    }, 350);
+}
+
+/** The one ticker a filtered list comes down to, or null. */
+function singleTicker(q, tickers) {
+    if (!q) return null;
+    const u = [...new Set(tickers.map(t => String(t).toUpperCase()))];
+    return u.length === 1 ? u[0] : null;
+}
+
 /** Re-filters the already-fetched scanner candidates by scannerTickerQuery
  *  and re-renders — no refetch, this is a pure client-side view filter. */
 function applyScannerFilter() {
@@ -157,6 +196,7 @@ function applyScannerFilter() {
     renderEarningsBanner(scannerCandidates);
     renderScannerTable(filtered, q);
     updateScannerMeta();
+    tvChart('scanner-chart', singleTicker(q, filtered.map(c => c.ticker)));
 }
 
 const EARNINGS_BANNER_DAYS = 5;
@@ -551,6 +591,7 @@ function renderPlansTable(allPlansForTab) {
     const plans = !q ? allPlansForTab
         : plansExactMatch ? allPlansForTab.filter(p => p.ticker.toUpperCase() === q)
         : allPlansForTab.filter(p => p.ticker.toUpperCase().includes(q));
+    tvChart('plans-chart', singleTicker(q, plans.map(p => p.ticker)));
 
     title.textContent = q
         ? '📊 Example setups — ' + plans.length + ' matching "' + plansTickerQuery.trim() + '"'
