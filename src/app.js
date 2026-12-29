@@ -349,7 +349,10 @@ function laggardCell(c) {
 function trendCell(c) {
     const p50  = c.above50MA  ? '<span class="ke-check">50MA✓</span>' : '<span class="ke-cross">50MA✗</span>';
     const p200 = c.above200MA ? '<span class="ke-check">200MA✓</span>' : '<span class="ke-cross">200MA✗</span>';
-    return c.trendScore.toFixed(0) + '/15 ' + p50 + ' ' + p200;
+    // ↔️ range-bound bonus (2026-12-29): +5 on top of the score when the stock is going sideways
+    const range = c.rangeScore > 0
+        ? ' <span class="ke-check" title="Range-bound: a flat 50-day and 3 months within 8% of it — a diagonal earns most when the stock goes nowhere">↔️ +' + c.rangeScore.toFixed(0) + '</span>' : '';
+    return c.trendScore.toFixed(0) + '/15 ' + p50 + ' ' + p200 + range;
 }
 
 function rsiCell(c) {
