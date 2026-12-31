@@ -625,7 +625,7 @@ function ranksList(kind, title, icon, groupLabel) {
     return '<section class="rk-card">' +
         '<div class="rk-head"><h2>' + icon + ' ' + escapeHtml(title) + ' — top 10 by ' + escapeHtml(meta[1]) + '</h2>' +
         '<a class="rk-all" href="' + escapeHtml((ranksData && ranksData.seeAllUrl) || 'https://www.creji.com') +
-        '" target="_blank" rel="noopener">See all →</a></div>' +
+        '" target="_blank" rel="noopener">More on creji.com →</a></div>' +
         '<div class="rk-pills" role="group" aria-label="Rank by">' + pills + '</div>' +
         '<p class="rk-tip">' + escapeHtml(meta[3]) + '</p>' +
         '<div class="ke-table-wrap"><table class="ke-table rk-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
