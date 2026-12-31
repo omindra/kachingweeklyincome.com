@@ -456,7 +456,8 @@ const BEST_GROUPS = [
 
 // Site-only names for a category (the export keeps the app's own label)
 const BEST_LABELS = {
-    lottery: '⚡ Big-move options (today)'
+    lottery: '⚡ Big-move options (today)',
+    bubble: '🎯 Short ideas (bubble + weak finances)'   // the app's 🎯 Short Finder tab is private; same list
 };
 
 async function loadBest() {
