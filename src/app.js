@@ -21,7 +21,8 @@
 const DATA = {
     scanner: 'https://kachingweeklyincome-site.s3.us-east-1.amazonaws.com/data/kaching-scanner.json',
     plans:   'https://kachingweeklyincome-site.s3.us-east-1.amazonaws.com/data/kaching-plans.json',
-    best:    'https://kachingweeklyincome-site.s3.us-east-1.amazonaws.com/data/best-by-category.json'
+    best:    'https://kachingweeklyincome-site.s3.us-east-1.amazonaws.com/data/best-by-category.json',
+    ranks:   'https://kachingweeklyincome-site.s3.us-east-1.amazonaws.com/data/creji-ranks.json'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -29,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // each page loads only the data it shows.
     const isKaching = !!document.getElementById('pane-plans');
     const isBest = !!document.getElementById('best-results');
+    const isRanks = !!document.getElementById('ranks-results');
 
     // Reveal the disclaimer only once the initial load has settled (success
     // or failure either way) — showing it immediately looks bad, since it'd
@@ -37,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loads = [];
     if (isKaching) loads.push(loadScanner(), loadPlans());
     if (isBest) loads.push(loadBest());
+    if (isRanks) loads.push(loadRanks());
     Promise.allSettled(loads).then(() => {
         const disclaimer = document.getElementById('disclaimer-box');
         if (disclaimer) disclaimer.hidden = false;
@@ -536,6 +539,121 @@ function renderBest(categories) {
     const rest = categories.filter(c => !used.has(c.key));
     if (rest.length) html += '<div class="bb-grp">Other</div>' + rest.map(card).join('');
     wrap.innerHTML = html;
+}
+
+// ── 🏅 Ranks page (data/creji-ranks.json, written after each CREJI run) ──
+
+const RANK_SCORES = [
+    ['intrinsic', 'Intrinsic', 'I', 'All four together: 25% Core + 25% Revenue + 30% Earnings + 20% Judgment'],
+    ['core',      'Core value', 'C', 'Stocks: cheap for their sector (forward P/E, PEG, price/sales, price/free cash flow). ETFs: low cost (expense ratio)'],
+    ['revenue',   'Revenue', 'R', 'Stocks: sales growth (this quarter and 3 years), EPS growth this year. ETFs: trend (over the 200-day average, place in the 52-week range)'],
+    ['earnings',  'Earnings', 'E', 'Stocks: earnings estimates going up, last earnings surprise, next-year growth, 3/6/12-month return. ETFs: 1/3/12-month return'],
+    ['judgment',  'Judgment', 'J', 'Stocks: analysts\' rating, financial risk, institutions and insiders buying. ETFs: trading volume and fund size']
+];
+const ranksSel = { stocks: 'intrinsic', etfs: 'intrinsic' };
+let ranksData = null;
+
+async function loadRanks() {
+    const meta = document.getElementById('ranks-meta');
+    try {
+        const res = await fetch(DATA.ranks);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const body = await res.json();
+        ranksData = body.data || {};
+        if (ranksData.seeAllUrl) {
+            document.querySelectorAll('a[href="https://www.creji.com"]').forEach(a => a.href = ranksData.seeAllUrl);
+        }
+        renderRanks();
+        document.getElementById('ranks-seeall').hidden = false;
+        const asOf = ranksData.stocksAsOf;
+        meta.textContent = (asOf ? 'Scores as of ' + fmtDay(asOf) : '') +
+            (ranksData.stocksRanked ? ' · ' + ranksData.stocksRanked.toLocaleString() + ' stocks and ' +
+                (ranksData.etfsRanked || 0).toLocaleString() + ' ETFs ranked' : '') +
+            (body.exportedAt ? ' · updated ' + new Date(body.exportedAt).toLocaleString() : '');
+        document.getElementById('ranks-results').addEventListener('click', (e) => {
+            const b = e.target.closest('.rk-pill[data-kind]');
+            if (!b) return;
+            ranksSel[b.dataset.kind] = b.dataset.score;
+            renderRanks();
+        });
+    } catch (e) {
+        meta.textContent = '⚠ Could not load the ranks: ' + e.message;
+        document.getElementById('ranks-results').innerHTML =
+            '<div class="ke-empty">Data isn\'t available yet — check back soon.</div>';
+    }
+}
+
+/** "2026-12-31" → "2026-Dec-31" */
+function fmtDay(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    const mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(m[2]) - 1];
+    return m[1] + '-' + mon + '-' + m[3];
+}
+
+function rankBadge(r) {
+    if (r == null) return '<span class="dim">—</span>';
+    return '<span class="rk-rank r' + r + '" title="CREJI rank ' + r + ' of 5 (1 = top 6%)">' + r + '</span>';
+}
+
+function scoreCell(v, active) {
+    if (v == null) return '<td class="dim">—</td>';
+    const cls = v >= 80 ? 'hi' : v >= 60 ? 'ok' : v < 40 ? 'lo' : '';
+    return '<td class="rk-sc ' + cls + (active ? ' on' : '') + '">' + v + '</td>';
+}
+
+function ranksList(kind, title, icon, groupLabel) {
+    const lists = (ranksData && ranksData[kind]) || {};
+    const sel = ranksSel[kind];
+    const meta = RANK_SCORES.find(x => x[0] === sel) || RANK_SCORES[0];
+    const rows = lists[sel] || [];
+    const pills = RANK_SCORES.map(([k, label, letter, tip]) =>
+        '<button type="button" class="rk-pill' + (k === sel ? ' on' : '') + '" data-kind="' + kind + '" data-score="' + k +
+        '" title="' + escapeHtml(tip) + '"><b>' + letter + '</b> ' + escapeHtml(label) + '</button>').join('');
+    const head = '<tr><th>#</th><th>Ticker</th><th>Name</th><th>' + escapeHtml(groupLabel) + '</th><th title="CREJI rank 1–5">Rank</th>' +
+        RANK_SCORES.slice(1).concat([RANK_SCORES[0]]).map(([k, label, letter, tip]) =>
+            '<th class="rk-num' + (k === sel ? ' on' : '') + '" title="' + escapeHtml(label + ': ' + tip) + '">' + letter + '</th>').join('') + '</tr>';
+    const body = rows.length ? rows.map((r, i) =>
+        '<tr><td class="dim">' + (i + 1) + '</td>' +
+        '<td class="ticker">' + escapeHtml(r.ticker) + '</td>' +
+        '<td class="rk-name">' + escapeHtml(r.name || '') + '</td>' +
+        '<td class="rk-grp">' + escapeHtml(r.group || '') + '</td>' +
+        '<td>' + rankBadge(r.rank) + '</td>' +
+        scoreCell(r.core, sel === 'core') + scoreCell(r.revenue, sel === 'revenue') + scoreCell(r.earnings, sel === 'earnings') +
+        scoreCell(r.judgment, sel === 'judgment') + scoreCell(r.intrinsic, sel === 'intrinsic') + '</tr>').join('')
+        : '<tr><td colspan="10" class="dim">No scores yet.</td></tr>';
+    return '<section class="rk-card">' +
+        '<div class="rk-head"><h2>' + icon + ' ' + escapeHtml(title) + ' — top 10 by ' + escapeHtml(meta[1]) + '</h2>' +
+        '<a class="rk-all" href="' + escapeHtml((ranksData && ranksData.seeAllUrl) || 'https://www.creji.com') +
+        '" target="_blank" rel="noopener">See all →</a></div>' +
+        '<div class="rk-pills" role="group" aria-label="Rank by">' + pills + '</div>' +
+        '<p class="rk-tip">' + escapeHtml(meta[3]) + '</p>' +
+        '<div class="ke-table-wrap"><table class="ke-table rk-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+        '</section>';
+}
+
+function renderRanks() {
+    const d = ranksData || {};
+    const inds = (d.industries || []).map(r =>
+        '<tr><td>' + r.rank + '</td><td class="rk-name">' + escapeHtml(r.industry) + '</td><td class="rk-num">' +
+        Number(r.score).toFixed(1) + '</td><td class="rk-num dim">' + r.stocks + '</td></tr>').join('');
+    const secs = (d.sectors || []).map(r =>
+        '<tr><td>' + r.rank + '</td><td class="rk-name">' + escapeHtml(r.sector) + '</td><td class="rk-num">' +
+        Number(r.score).toFixed(1) + '</td><td class="rk-num dim">' + r.stocks + '</td></tr>').join('');
+    const none = '<tr><td colspan="4" class="dim">No ranking yet.</td></tr>';
+    document.getElementById('ranks-results').innerHTML =
+        ranksList('stocks', 'Stocks', '📈', 'Industry') +
+        ranksList('etfs', 'ETFs', '🧺', 'Category') +
+        '<div class="rk-pair">' +
+        '<section class="rk-card"><div class="rk-head"><h2>🏭 Industries — top 10</h2></div>' +
+        '<p class="rk-tip">Strongest groups by their stocks\' 3- and 6-month returns and next-year earnings growth.</p>' +
+        '<div class="ke-table-wrap"><table class="ke-table rk-table"><thead><tr><th>#</th><th>Industry</th>' +
+        '<th class="rk-num">Score</th><th class="rk-num">Stocks</th></tr></thead><tbody>' + (inds || none) + '</tbody></table></div></section>' +
+        '<section class="rk-card"><div class="rk-head"><h2>🧭 Sectors — top 10</h2></div>' +
+        '<p class="rk-tip">Half the average Intrinsic score of the sector\'s stocks, half their average Earnings score.</p>' +
+        '<div class="ke-table-wrap"><table class="ke-table rk-table"><thead><tr><th>#</th><th>Sector</th>' +
+        '<th class="rk-num">Score</th><th class="rk-num">Stocks</th></tr></thead><tbody>' + (secs || none) + '</tbody></table></div></section>' +
+        '</div>';
 }
 
 // ── Plans tab (universe badges + Active Diagonal Weekly Plans) ────────

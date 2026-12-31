@@ -625,7 +625,7 @@ a { color: var(--brand); }
     .site-brand .mark { width: 30px; height: 30px; }
     .site-nav { width: 100%; }   /* phones: the nav sits under the brand — pages on the left, Help on the right */
     .site-nav a[href="./help.html"] { margin-left: auto; }
-    .site-nav { gap: 6px; flex-wrap: nowrap; }   /* all five pills (incl. 𝕏) on one row down to 360px */
+    .site-nav { gap: 6px; flex-wrap: wrap; }   /* six pills since 🏅 Ranks (2026-12-31): a second row on narrow phones */
     .site-nav a { padding: 5px 9px; }
     .site-nav a.nav-x { padding: 4px 8px; }
     .help-card { scroll-margin-top: 104px; }   /* Help jump links land below the pinned header */
@@ -711,7 +711,7 @@ a { color: var(--brand); }
 }
 
 /* ── Home page: two cards (Kaching dashboard, Best by Category) ── */
-.home-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 8px 0 22px; }
+.home-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin: 8px 0 22px; }
 .home-card {
     --rd-rgb: 16,185,129; --rd-c: #10b981; --rd-c2: rgba(34,211,238,.6);
     display: flex; flex-direction: column; gap: 10px;
@@ -856,3 +856,54 @@ a { color: var(--brand); }
     .tv-chart-box { height: 340px; border-radius: var(--r); }
     .tv-chart-head { font-size: 10px; }
 }
+
+/* ── 🏅 Ranks page: top 10 of each CREJI score (2026-12-31) ── */
+.home-card.ranks { --rd-rgb: 251,191,36; --rd-c: #fbbf24; --rd-c2: rgba(249,115,22,.55); }
+.rk-card {
+    --rd-rgb: 251,191,36; --rd-c: #fbbf24; --rd-c2: rgba(249,115,22,.55);
+    background:
+        linear-gradient(90deg, var(--rd-c), var(--rd-c2) 55%, transparent) top / 100% 2px no-repeat,
+        radial-gradient(90% 140% at 0% 0%, rgba(var(--rd-rgb),.07), transparent 55%),
+        var(--bg2);
+    border: 1px solid rgba(var(--rd-rgb),.22); border-radius: var(--r2);
+    padding: 14px 16px 6px; margin-bottom: 16px; min-width: 0;
+}
+.rk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rk-head h2 { margin: 0 0 8px; font-size: 15px; color: var(--white); }
+.rk-all { font-family: var(--font-ui); font-size: 12px; font-weight: 700; color: var(--rd-c); text-decoration: none; white-space: nowrap; }
+.rk-all:hover { text-decoration: underline; }
+.rk-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
+.rk-pill {
+    font-family: var(--font-ui); font-size: 11px; font-weight: 600; line-height: 1.2; cursor: pointer;
+    padding: 6px 10px; border-radius: 999px; color: var(--text);
+    background: var(--bg4); border: 1px solid var(--border2);
+}
+.rk-pill b { color: var(--rd-c); margin-right: 2px; }
+.rk-pill:hover { border-color: rgba(var(--rd-rgb),.6); color: var(--white); }
+.rk-pill.on { background: rgba(var(--rd-rgb),.16); border-color: rgba(var(--rd-rgb),.6); color: var(--white); }
+.rk-pill:focus-visible { outline: 2px solid var(--rd-c); outline-offset: 2px; }
+.rk-tip { margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--muted2); }
+.rk-table td.rk-name { white-space: normal; min-width: 140px; max-width: 260px; font-family: var(--font-ui); }
+.rk-table td.rk-grp { white-space: normal; min-width: 110px; max-width: 200px; color: var(--muted2); font-family: var(--font-ui); }
+.rk-table .rk-num, .rk-table .rk-sc { text-align: right; }
+.rk-table th.on { color: var(--white); }
+.rk-sc { color: var(--muted2); }
+.rk-sc.ok { color: var(--text); }
+.rk-sc.hi { color: #86efac; }
+.rk-sc.lo { color: #fca5a5; }
+.rk-sc.on { font-weight: 700; background: rgba(var(--rd-rgb),.08); }
+.rk-rank {
+    display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px;
+    font-weight: 700; font-size: 11px; color: #0b0f17;
+}
+.rk-rank.r1 { background: #22c55e; }
+.rk-rank.r2 { background: #86efac; }
+.rk-rank.r3 { background: #cbd5e1; }
+.rk-rank.r4 { background: #fdba74; }
+.rk-rank.r5 { background: #f87171; }
+.rk-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.rk-pair .rk-card { margin-bottom: 0; }
+.rk-seeall { margin: 18px 0 6px; font-size: 13px; color: var(--muted2); }
+.rk-seeall a { font-weight: 700; color: #fbbf24; }
+@media (max-width: 760px) { .rk-pair { grid-template-columns: 1fr; gap: 16px; } }
+@media (max-width: 640px) { .rk-card { padding: 12px 12px 4px; } .rk-head h2 { font-size: 14px; } }

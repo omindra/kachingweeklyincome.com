@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) — Consent Mode default (denied) must be set before
+     the gtag.js script loads; see ./consent.js for the accept/decline banner
+     that updates this once the visitor responds. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Deny by default in the EEA + UK + Switzerland (GDPR / UK-GDPR / revFADP
+  // jurisdictions) — this list must match REGULATED_COUNTRIES in ./consent.js.
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE',
+               'IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+               'IS','LI','NO','GB','CH']
+  });
+  // Everywhere else: no ads, ever — but analytics can run immediately.
+  // consent.js does its own geo-IP check and skips the banner entirely
+  // outside the region list above, since it isn't legally required there.
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'granted'
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-63BKH6P4F0"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-63BKH6P4F0');
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CREJI Ranks — Top 10 Stocks, ETFs, Industries &amp; Sectors | Kaching Weekly Income</title>
+<meta name="description" content="CREJI Ranks: the top 10 stocks and ETFs by each score (Intrinsic, Core value, Revenue, Earnings momentum, Judgment), plus the strongest industries and sectors, updated every trading day."/>
+<meta name="keywords" content="Kaching Weekly Income, Kaching Weekly Options, weekly options income, weekly put selling, options scanner"/>
+<link rel="canonical" href="https://www.kachingweeklyincome.com/ranks.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Kaching Weekly Income"/>
+<meta property="og:title" content="CREJI Ranks — Top 10 Stocks, ETFs, Industries &amp; Sectors | Kaching Weekly Income"/>
+<meta property="og:description" content="CREJI Ranks: the top 10 stocks and ETFs by each score (Intrinsic, Core value, Revenue, Earnings momentum, Judgment), plus the strongest industries and sectors, updated every trading day."/>
+<meta property="og:url" content="https://www.kachingweeklyincome.com/ranks.html"/>
+<meta property="og:image" content="https://www.kachingweeklyincome.com/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Kaching Weekly Income — gold coin mark"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:site" content="@kachingweekly"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Kaching Weekly Income",
+  "alternateName": ["Kaching Weekly Options", "Kaching Weekly"],
+  "url": "https://www.kachingweeklyincome.com/"
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="site-brand">
+        <div class="mark">💰</div>
+        <div>
+            <div class="name">Kaching Weekly Income</div>
+            <div class="tag">Weekly options income tracker</div>
+        </div>
+    </div>
+    <nav class="site-nav">
+        <a href="./">Home</a>
+        <a href="./kaching.html">💰 Kaching</a>
+        <a href="./best.html">🏆 Best</a>
+        <a href="./ranks.html" class="active">🏅 Ranks</a>
+        <a href="./help.html">📘 Help</a>
+        <a href="https://x.com/kachingweekly" class="nav-x" target="_blank" rel="noopener" aria-label="Kaching Weekly on X" title="@kachingweekly on X">𝕏</a>
+    </nav>
+</header>
+
+<div class="page-wrap">
+
+    <section class="hero hero-best hero-ranks">
+        <div class="hero-icon" aria-hidden="true">🏅</div>
+        <div class="hero-body">
+            <div class="hero-eyebrow">CREJI Ranks</div>
+            <h1 class="hero-title">The top 10 of every rank.</h1>
+            <p class="hero-sub">
+                Every stock and fund gets five scores from 0 to 100: <b>C</b>ore value, <b>R</b>evenue,
+                <b>E</b>arnings momentum, <b>J</b>udgment, and <b>I</b>ntrinsic (all four together).
+                Here are the 10 highest for each score, plus the strongest industries and sectors.
+                Updated every trading day.
+            </p>
+            <div class="hero-chips">
+                <a class="hero-chip info" href="https://www.creji.com" target="_blank" rel="noopener">📋 Want to see all? Full lists on creji.com</a>
+                <a class="hero-chip info" href="./help.html#ranks">📘 What the scores mean</a>
+                <span class="hero-chip warn">⚠️ For learning only — not advice.</span>
+            </div>
+        </div>
+    </section>
+
+    <div id="pane-ranks">
+        <div class="pane-toolbar">
+            <div class="meta-line" id="ranks-meta">Loading…</div>
+        </div>
+        <div id="ranks-results"></div>
+        <p class="rk-seeall" id="ranks-seeall" hidden>
+            Want to see all stocks and ETFs, with every score?
+            <a href="https://www.creji.com" target="_blank" rel="noopener">See the full lists on creji.com →</a>
+        </p>
+    </div>
+
+    <div class="disclaimer-box" id="disclaimer-box" hidden>
+        <span class="help-icon">⚠️</span>
+        This site is for learning only. It is not financial advice, and
+        nothing here tells you to buy or sell anything. A high score is a
+        starting point, not a reason to buy. Do your own research, and talk
+        to a licensed adviser before you trade.
+    </div>
+
+</div>
+
+<footer class="site-footer">
+    Kaching Weekly Income · For learning only — not financial advice.<br/>
+    Not affiliated with T.R. Lawrence or his KaChing books, courses or website.<br/>
+    <a href="./">Home</a> · <a href="./kaching.html">Kaching</a> · <a href="./best.html">Best by Category</a> · <a href="./ranks.html">Ranks</a> · <a href="./help.html">Help</a><br/>
+    <a href="https://x.com/kachingweekly" target="_blank" rel="noopener">𝕏 @kachingweekly</a> · <a href="https://www.creji.com" target="_blank" rel="noopener">CREJI ranks: creji.com</a>
+</footer>
+
+<script src="./app.js"></script>
+<script src="./consent.js"></script>
+</body>
+</html>
