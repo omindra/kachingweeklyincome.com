@@ -12,7 +12,7 @@ src/
 ├── index.html   — home: what the site is + two cards linking the pages below
 ├── kaching.html — Kaching dashboard (📊 Options / 🔎 Scanner / 📡 Tickers tabs)
 ├── best.html    — 🏆 Best by Category (data/best-by-category.json)
-├── ranks.html   — 🏅 CREJI Ranks: top 10 per score + industries/sectors (data/creji-ranks.json)
+├── ranks.html   — 🏅 CREJI Ranks: 10 per CREJI rank (1–5) + industries/sectors (data/creji-ranks.json)
 ├── help.html    — Help & Glossary page
 ├── app.js       — fetch + render logic shared by kaching.html and best.html
 │                  (each loads only its own JSON; no login, no writes)

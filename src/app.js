@@ -550,7 +550,15 @@ const RANK_SCORES = [
     ['earnings',  'Earnings', 'E', 'Stocks: earnings estimates going up, last earnings surprise, next-year growth, 3/6/12-month return. ETFs: 1/3/12-month return'],
     ['judgment',  'Judgment', 'J', 'Stocks: analysts\' rating, financial risk, institutions and insiders buying. ETFs: trading volume and fund size']
 ];
-const ranksSel = { stocks: 'intrinsic', etfs: 'intrinsic' };
+/** CREJI rank 1–5, from the Intrinsic score. */
+const CREJI_RANKS = [
+    ['1', 'Top 6%'],
+    ['2', 'Next 14%'],
+    ['3', 'Middle 42%'],
+    ['4', 'Next 28%'],
+    ['5', 'Bottom 10%']
+];
+const ranksSel = { stocks: '1', etfs: '1' };
 let ranksData = null;
 
 async function loadRanks() {
@@ -573,7 +581,7 @@ async function loadRanks() {
         document.getElementById('ranks-results').addEventListener('click', (e) => {
             const b = e.target.closest('.rk-pill[data-kind]');
             if (!b) return;
-            ranksSel[b.dataset.kind] = b.dataset.score;
+            ranksSel[b.dataset.kind] = b.dataset.rank;
             renderRanks();
         });
     } catch (e) {
@@ -604,30 +612,35 @@ function scoreCell(v, active) {
 
 function ranksList(kind, title, icon, groupLabel) {
     const lists = (ranksData && ranksData[kind]) || {};
+    const counts = (ranksData && ranksData[kind === 'stocks' ? 'stockCounts' : 'etfCounts']) || {};
     const sel = ranksSel[kind];
-    const meta = RANK_SCORES.find(x => x[0] === sel) || RANK_SCORES[0];
+    const meta = CREJI_RANKS.find(x => x[0] === sel) || CREJI_RANKS[0];
     const rows = lists[sel] || [];
-    const pills = RANK_SCORES.map(([k, label, letter, tip]) =>
-        '<button type="button" class="rk-pill' + (k === sel ? ' on' : '') + '" data-kind="' + kind + '" data-score="' + k +
-        '" title="' + escapeHtml(tip) + '"><b>' + letter + '</b> ' + escapeHtml(label) + '</button>').join('');
+    const pills = CREJI_RANKS.map(([k, label]) =>
+        '<button type="button" class="rk-pill' + (k === sel ? ' on' : '') + '" data-kind="' + kind + '" data-rank="' + k +
+        '" title="CREJI rank ' + k + ': ' + escapeHtml(label) + ' by Intrinsic score' +
+        (counts[k] != null ? ' (' + counts[k].toLocaleString() + ')' : '') + '"><b>' + k + '</b> ' + escapeHtml(label) + '</button>').join('');
     const head = '<tr><th>#</th><th>Ticker</th><th>Name</th><th>' + escapeHtml(groupLabel) + '</th><th title="CREJI rank 1–5">Rank</th>' +
         RANK_SCORES.slice(1).concat([RANK_SCORES[0]]).map(([k, label, letter, tip]) =>
-            '<th class="rk-num' + (k === sel ? ' on' : '') + '" title="' + escapeHtml(label + ': ' + tip) + '">' + letter + '</th>').join('') + '</tr>';
+            '<th class="rk-num' + (k === 'intrinsic' ? ' on' : '') + '" title="' + escapeHtml(label + ': ' + tip) + '">' + letter + '</th>').join('') + '</tr>';
     const body = rows.length ? rows.map((r, i) =>
         '<tr><td class="dim">' + (i + 1) + '</td>' +
         '<td class="ticker">' + escapeHtml(r.ticker) + '</td>' +
         '<td class="rk-name">' + escapeHtml(r.name || '') + '</td>' +
         '<td class="rk-grp">' + escapeHtml(r.group || '') + '</td>' +
         '<td>' + rankBadge(r.rank) + '</td>' +
-        scoreCell(r.core, sel === 'core') + scoreCell(r.revenue, sel === 'revenue') + scoreCell(r.earnings, sel === 'earnings') +
-        scoreCell(r.judgment, sel === 'judgment') + scoreCell(r.intrinsic, sel === 'intrinsic') + '</tr>').join('')
-        : '<tr><td colspan="10" class="dim">No scores yet.</td></tr>';
+        scoreCell(r.core, false) + scoreCell(r.revenue, false) + scoreCell(r.earnings, false) +
+        scoreCell(r.judgment, false) + scoreCell(r.intrinsic, true) + '</tr>').join('')
+        : '<tr><td colspan="10" class="dim">None with this rank yet.</td></tr>';
+    const total = counts[sel];
+    const tip = 'Rank ' + sel + ' = the ' + meta[1].toLowerCase() + ' by Intrinsic score' +
+        (total != null ? ' — ' + total.toLocaleString() + ' ' + (kind === 'stocks' ? 'stocks' : 'ETFs') + '. These are the 10 highest of them.' : '.');
     return '<section class="rk-card">' +
-        '<div class="rk-head"><h2>' + icon + ' ' + escapeHtml(title) + ' — top 10 by ' + escapeHtml(meta[1]) + '</h2>' +
+        '<div class="rk-head"><h2>' + icon + ' ' + escapeHtml(title) + ' — rank ' + sel + ' (' + escapeHtml(meta[1]) + '), top 10</h2>' +
         '<a class="rk-all" href="' + escapeHtml((ranksData && ranksData.seeAllUrl) || 'https://www.creji.com') +
         '" target="_blank" rel="noopener">See all →</a></div>' +
-        '<div class="rk-pills" role="group" aria-label="Rank by">' + pills + '</div>' +
-        '<p class="rk-tip">' + escapeHtml(meta[3]) + '</p>' +
+        '<div class="rk-pills" role="group" aria-label="CREJI rank">' + pills + '</div>' +
+        '<p class="rk-tip">' + escapeHtml(tip) + '</p>' +
         '<div class="ke-table-wrap"><table class="ke-table rk-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
         '</section>';
 }
