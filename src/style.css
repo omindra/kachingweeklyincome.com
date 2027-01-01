@@ -882,6 +882,22 @@ a { color: var(--brand); }
 .rk-pill:hover { border-color: rgba(var(--rd-rgb),.6); color: var(--white); }
 .rk-pill.on { background: rgba(var(--rd-rgb),.16); border-color: rgba(var(--rd-rgb),.6); color: var(--white); }
 .rk-pill:focus-visible { outline: 2px solid var(--rd-c); outline-offset: 2px; }
+/* Rank pills: each in its rank's colour (same as the rank badges) */
+.rk-pill.rp1 { --pc: 34,197,94;   --pg: linear-gradient(135deg, #4ade80, #16a34a); }
+.rk-pill.rp2 { --pc: 134,239,172; --pg: linear-gradient(135deg, #bbf7d0, #4ade80); }
+.rk-pill.rp3 { --pc: 203,213,225; --pg: linear-gradient(135deg, #e2e8f0, #94a3b8); }
+.rk-pill.rp4 { --pc: 253,186,116; --pg: linear-gradient(135deg, #fed7aa, #fb923c); }
+.rk-pill.rp5 { --pc: 248,113,113; --pg: linear-gradient(135deg, #fca5a5, #ef4444); }
+.rk-pill[class*="rp"] {
+    font-size: 12px; font-weight: 700; padding: 7px 14px; letter-spacing: .02em;
+    color: rgb(var(--pc)); background: rgba(var(--pc),.08); border-color: rgba(var(--pc),.45);
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.rk-pill[class*="rp"]:hover { color: rgb(var(--pc)); background: rgba(var(--pc),.16); border-color: rgba(var(--pc),.8); transform: translateY(-1px); }
+.rk-pill[class*="rp"].on {
+    color: #0b0f17; background: var(--pg); border-color: transparent;
+    box-shadow: 0 0 0 1px rgba(var(--pc),.35), 0 4px 14px rgba(var(--pc),.35);
+}
 .rk-tip { margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--muted2); }
 .rk-table td.rk-name { white-space: normal; min-width: 140px; max-width: 260px; font-family: var(--font-ui); }
 .rk-table td.rk-grp { white-space: normal; min-width: 110px; max-width: 200px; color: var(--muted2); font-family: var(--font-ui); }

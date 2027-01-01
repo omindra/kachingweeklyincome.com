@@ -617,9 +617,9 @@ function ranksList(kind, title, icon, groupLabel) {
     const meta = CREJI_RANKS.find(x => x[0] === sel) || CREJI_RANKS[0];
     const rows = lists[sel] || [];
     const pills = CREJI_RANKS.map(([k, label]) =>
-        '<button type="button" class="rk-pill' + (k === sel ? ' on' : '') + '" data-kind="' + kind + '" data-rank="' + k +
-        '" title="CREJI rank ' + k + ': ' + escapeHtml(label) + ' by Intrinsic score' +
-        (counts[k] != null ? ' (' + counts[k].toLocaleString() + ')' : '') + '"><b>' + k + '</b> ' + escapeHtml(label) + '</button>').join('');
+        '<button type="button" class="rk-pill rp' + k + (k === sel ? ' on' : '') + '" data-kind="' + kind + '" data-rank="' + k +
+        '" title="CREJI rank ' + k + ': ' + escapeHtml(label.toLowerCase()) + ' by Intrinsic score' +
+        (counts[k] != null ? ' (' + counts[k].toLocaleString() + ')' : '') + '">Rank ' + k + '</button>').join('');
     const head = '<tr><th>#</th><th>Ticker</th><th>Name</th><th>' + escapeHtml(groupLabel) + '</th><th title="CREJI rank 1–5">Rank</th>' +
         RANK_SCORES.slice(1).concat([RANK_SCORES[0]]).map(([k, label, letter, tip]) =>
             '<th class="rk-num' + (k === 'intrinsic' ? ' on' : '') + '" title="' + escapeHtml(label + ': ' + tip) + '">' + letter + '</th>').join('') + '</tr>';
@@ -636,7 +636,7 @@ function ranksList(kind, title, icon, groupLabel) {
     const tip = 'Rank ' + sel + ' = the ' + meta[1].toLowerCase() + ' by Intrinsic score' +
         (total != null ? ' — ' + total.toLocaleString() + ' ' + (kind === 'stocks' ? 'stocks' : 'ETFs') + '. These are the 10 highest of them.' : '.');
     return '<section class="rk-card">' +
-        '<div class="rk-head"><h2>' + icon + ' ' + escapeHtml(title) + ' — rank ' + sel + ' (' + escapeHtml(meta[1]) + '), top 10</h2>' +
+        '<div class="rk-head"><h2>' + icon + ' ' + escapeHtml(title) + ' — Rank ' + sel + '</h2>' +
         '<a class="rk-all" href="' + escapeHtml((ranksData && ranksData.seeAllUrl) || 'https://www.creji.com') +
         '" target="_blank" rel="noopener">See all →</a></div>' +
         '<div class="rk-pills" role="group" aria-label="CREJI rank">' + pills + '</div>' +
