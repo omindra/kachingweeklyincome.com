@@ -882,21 +882,21 @@ a { color: var(--brand); }
 .rk-pill:hover { border-color: rgba(var(--rd-rgb),.6); color: var(--white); }
 .rk-pill.on { background: rgba(var(--rd-rgb),.16); border-color: rgba(var(--rd-rgb),.6); color: var(--white); }
 .rk-pill:focus-visible { outline: 2px solid var(--rd-c); outline-offset: 2px; }
-/* Rank pills: each in its rank's colour (same as the rank badges) */
-.rk-pill.rp1 { --pc: 34,197,94;   --pg: linear-gradient(135deg, #4ade80, #16a34a); }
-.rk-pill.rp2 { --pc: 134,239,172; --pg: linear-gradient(135deg, #bbf7d0, #4ade80); }
-.rk-pill.rp3 { --pc: 203,213,225; --pg: linear-gradient(135deg, #e2e8f0, #94a3b8); }
-.rk-pill.rp4 { --pc: 253,186,116; --pg: linear-gradient(135deg, #fed7aa, #fb923c); }
-.rk-pill.rp5 { --pc: 248,113,113; --pg: linear-gradient(135deg, #fca5a5, #ef4444); }
+/* Rank pills: each in its rank's creji.com colour (same as the rank badges) */
+.rk-pill.rp1 { --pc: 40,167,69; }
+.rk-pill.rp2 { --pc: 127,255,1; }
+.rk-pill.rp3 { --pc: 255,214,2; }
+.rk-pill.rp4 { --pc: 253,126,20; }
+.rk-pill.rp5 { --pc: 220,53,69; }
 .rk-pill[class*="rp"] {
     font-size: 12px; font-weight: 700; padding: 7px 14px; letter-spacing: .02em;
-    color: rgb(var(--pc)); background: rgba(var(--pc),.08); border-color: rgba(var(--pc),.45);
+    color: rgb(var(--pc)); background: rgba(var(--pc),.10); border-color: rgba(var(--pc),.5);
     transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
-.rk-pill[class*="rp"]:hover { color: rgb(var(--pc)); background: rgba(var(--pc),.16); border-color: rgba(var(--pc),.8); transform: translateY(-1px); }
+.rk-pill[class*="rp"]:hover { color: rgb(var(--pc)); background: rgba(var(--pc),.18); border-color: rgb(var(--pc)); transform: translateY(-1px); }
 .rk-pill[class*="rp"].on {
-    color: #0b0f17; background: var(--pg); border-color: transparent;
-    box-shadow: 0 0 0 1px rgba(var(--pc),.35), 0 4px 14px rgba(var(--pc),.35);
+    color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.45); background: rgb(var(--pc)); border-color: transparent;
+    box-shadow: 0 0 0 1px rgba(var(--pc),.4), 0 4px 14px rgba(var(--pc),.4);
 }
 .rk-tip { margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--muted2); }
 .rk-table td.rk-name { white-space: normal; min-width: 140px; max-width: 260px; font-family: var(--font-ui); }
@@ -909,14 +909,15 @@ a { color: var(--brand); }
 .rk-sc.lo { color: #fca5a5; }
 .rk-sc.on { font-weight: 700; background: rgba(var(--rd-rgb),.08); }
 .rk-rank {
-    display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px;
-    font-weight: 700; font-size: 11px; color: #0b0f17;
+    display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+    font-weight: 800; font-size: 12px; color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.45);
 }
-.rk-rank.r1 { background: #22c55e; }
-.rk-rank.r2 { background: #86efac; }
-.rk-rank.r3 { background: #cbd5e1; }
-.rk-rank.r4 { background: #fdba74; }
-.rk-rank.r5 { background: #f87171; }
+/* The creji.com logo colours: C R E J I = rank 1 … 5 */
+.rk-rank.r1 { background: #28a745; }
+.rk-rank.r2 { background: #7fff01; }
+.rk-rank.r3 { background: #ffd602; }
+.rk-rank.r4 { background: #fd7e14; }
+.rk-rank.r5 { background: #dc3545; }
 .rk-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .rk-pair .rk-card { margin-bottom: 0; }
 .rk-seeall { margin: 18px 0 6px; font-size: 13px; color: var(--muted2); }
