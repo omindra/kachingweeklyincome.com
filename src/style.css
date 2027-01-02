@@ -911,6 +911,7 @@ a { color: var(--brand); }
 .rk-table td.rk-name { white-space: normal; min-width: 140px; max-width: 260px; font-family: var(--font-ui); }
 .rk-table td.rk-grp { white-space: normal; min-width: 110px; max-width: 200px; color: var(--muted2); font-family: var(--font-ui); }
 .rk-table .rk-num, .rk-table .rk-sc { text-align: right; }
+.rk-table .rk-rankcol { text-align: center; vertical-align: middle; }
 .rk-table th.on { color: var(--white); }
 .rk-sc { color: var(--muted2); }
 .rk-sc.ok { color: var(--text); }
