@@ -623,17 +623,18 @@ function ranksList(kind, title, icon, groupLabel) {
         '<button type="button" class="rk-pill rp' + k + (k === sel ? ' on' : '') + '" data-kind="' + kind + '" data-rank="' + k +
         '" title="CREJI Rank ' + k + ': ' + escapeHtml(label.toLowerCase()) + ' by Intrinsic score' +
         (counts[k] != null ? ' (' + counts[k].toLocaleString() + ')' : '') + '" aria-label="CREJI Rank ' + k + '">' + k + '</button>').join('');
-    const head = '<tr><th>#</th><th>Ticker</th><th>Name</th><th>' + escapeHtml(groupLabel) + '</th><th title="CREJI Rank 1–5">' + CREJI_WORD + ' Rank</th>' +
+    const head = '<tr><th>#</th><th>Ticker</th><th>Name</th><th>' + escapeHtml(groupLabel) + '</th>' +
         RANK_SCORES.slice(1).concat([RANK_SCORES[0]]).map(([k, label, letter, tip]) =>
-            '<th class="rk-num' + (k === 'intrinsic' ? ' on' : '') + '" title="' + escapeHtml(label + ': ' + tip) + '"><span class="creji-' + letter.toLowerCase() + '">' + letter + '</span></th>').join('') + '</tr>';
+            '<th class="rk-num' + (k === 'intrinsic' ? ' on' : '') + '" title="' + escapeHtml(label + ': ' + tip) + '"><span class="creji-' + letter.toLowerCase() + '">' + letter + '</span></th>').join('') +
+        '<th title="CREJI Rank 1–5">' + CREJI_WORD + ' Rank</th></tr>';   // last column: style.css pins it to the right edge on phones
     const body = rows.length ? rows.map((r, i) =>
         '<tr><td class="dim">' + (i + 1) + '</td>' +
         '<td class="ticker">' + escapeHtml(r.ticker) + '</td>' +
         '<td class="rk-name">' + escapeHtml(r.name || '') + '</td>' +
         '<td class="rk-grp">' + escapeHtml(r.group || '') + '</td>' +
-        '<td>' + rankBadge(r.rank) + '</td>' +
         scoreCell(r.core, false) + scoreCell(r.revenue, false) + scoreCell(r.earnings, false) +
-        scoreCell(r.judgment, false) + scoreCell(r.intrinsic, true) + '</tr>').join('')
+        scoreCell(r.judgment, false) + scoreCell(r.intrinsic, true) +
+        '<td>' + rankBadge(r.rank) + '</td></tr>').join('')
         : '<tr><td colspan="10" class="dim">None with this ' + CREJI_WORD + ' Rank yet.</td></tr>';
     const total = counts[sel];
     const tip = ' Rank ' + sel + ' = the ' + meta[1].toLowerCase() + ' by Intrinsic score' +
