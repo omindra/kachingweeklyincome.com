@@ -855,6 +855,14 @@ a { color: var(--brand); }
     .tv-chart-head { font-size: 10px; }
 }
 
+/* The name CREJI, each letter in its creji.com colour (the red is lighter, to read on dark) */
+.creji-word { font-weight: 800; white-space: nowrap; }
+.creji-c { color: #28a745; }
+.creji-r { color: #7fff01; }
+.creji-e { color: #ffd602; }
+.creji-j { color: #fd7e14; }
+.creji-i { color: #ff5a68; }
+
 /* ── 🏅 Ranks page: top 10 of each CREJI score (2026-12-31) ── */
 .home-card.ranks { --rd-rgb: 251,191,36; --rd-c: #fbbf24; --rd-c2: rgba(249,115,22,.55); }
 .rk-card {
