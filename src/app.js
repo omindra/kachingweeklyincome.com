@@ -639,7 +639,7 @@ function ranksList(kind, title, icon, groupLabel) {
     const tip = ' Rank ' + sel + ' = the ' + meta[1].toLowerCase() + ' by Intrinsic score' +
         (total != null ? ' — ' + total.toLocaleString() + ' ' + (kind === 'stocks' ? 'stocks' : 'ETFs') + '. These are the 10 highest of them.' : '.');
     return '<section class="rk-card">' +
-        '<div class="rk-head"><h2>' + icon + ' ' + escapeHtml(kind === 'stocks' ? 'Stock Ranks' : 'ETF Ranks') + '</h2>' +
+        '<div class="rk-head"><h2>' + icon + ' ' + (kind === 'stocks' ? 'Stock ' : 'ETF ') + CREJI_WORD + ' Ranks</h2>' +
         '<a class="rk-all" href="' + escapeHtml((ranksData && ranksData.seeAllUrl) || 'https://www.creji.com') +
         '" target="_blank" rel="noopener">See all →</a></div>' +
         '<div class="rk-pills rk-rankpills" role="group" aria-label="CREJI Rank"><span class="rk-pills-lbl">' + CREJI_WORD + ' Rank</span>' + pills + '</div>' +
