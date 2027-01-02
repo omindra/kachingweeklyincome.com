@@ -289,7 +289,7 @@ a { color: var(--brand); }
 .ke-table-wrap, .glossary-table, .kc-card {
     --rd-rgb: 167,139,250; --rd-c: #a78bfa; --rd-c2: rgba(34,211,238,.6);
     background:
-        linear-gradient(90deg, var(--rd-c), var(--rd-c2) 55%, transparent) top / 100% 3px no-repeat,
+        linear-gradient(90deg, var(--rd-c), var(--rd-c2) 55%, var(--rd-end, transparent)) top / 100% 3px no-repeat,
         radial-gradient(90% 140% at 0% 0%, rgba(var(--rd-rgb),.12), transparent 55%),
         radial-gradient(60% 120% at 100% 0%, rgba(34,211,238,.06), transparent 60%),
         var(--bg2);
@@ -377,8 +377,12 @@ a { color: var(--brand); }
     box-shadow: -1px 0 0 var(--border);
 }
 /* Sticky cells need an opaque fill — same tints laid over solid bg2 */
+/* The header's solid fill starts 3px down, so the wrap's gradient top bar shows over this column too */
 .ke-table th:last-child {
-    background: linear-gradient(rgba(var(--rd-rgb),.08), rgba(var(--rd-rgb),.08)), var(--bg2);
+    background:
+        linear-gradient(rgba(var(--rd-rgb),.08), rgba(var(--rd-rgb),.08)),
+        linear-gradient(var(--bg2), var(--bg2)) 0 3px no-repeat;
+    background-origin: border-box;
 }
 .ke-table td:last-child { background: var(--bg2); }
 .ke-table tbody tr:hover td:last-child {
@@ -911,6 +915,8 @@ a { color: var(--brand); }
 .rk-table td.rk-name { white-space: normal; min-width: 140px; max-width: 260px; font-family: var(--font-ui); }
 .rk-table td.rk-grp { white-space: normal; min-width: 110px; max-width: 200px; color: var(--muted2); font-family: var(--font-ui); }
 .rk-table .rk-num, .rk-table .rk-sc { text-align: right; }
+/* Top bar keeps its colour to the right edge, so it looks the same over the pinned column */
+.rk-card .ke-table-wrap { --rd-end: var(--rd-c2); }
 .rk-table .rk-rankcol { text-align: center; vertical-align: middle; }
 .rk-table th.on { color: var(--white); }
 .rk-sc { color: var(--muted2); }
